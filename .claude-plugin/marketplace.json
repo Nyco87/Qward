@@ -1,0 +1,17 @@
+{
+  "name": "qward",
+  "owner": { "name": "Nyco87", "url": "https://github.com/Nyco87" },
+  "metadata": {
+    "description": "Qward: Quality skills for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "qward",
+      "source": "./",
+      "description": "The Quality toolkit your AI agent was missing: skills for refinement, test design, automation and defects.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "testing"
+    }
+  ]
+}

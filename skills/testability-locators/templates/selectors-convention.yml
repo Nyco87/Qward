@@ -1,0 +1,50 @@
+# Team selector convention, read by the testability-locators skill.
+# Put this file at the root of the app repository (or in .qa/, docs/, config/).
+# Every key is optional: missing keys fall back to the defaults of references/convention-model.md.
+# Owned by QA. Fill entities and the registry with your app's names; the examples in comments are only illustrations.
+
+case: snake_case
+separator: "_"
+entity_component_joiner: ""        # "" -> productcell ; "_" -> product_cell
+
+# Business objects shown by entity components (cells, thumbnails, rows).
+entities: []                       # e.g. [product, order, user]
+components: [cell, thumbnail, row]
+
+# Closed vocabulary of visual types. Add team-specific types at the end.
+types: [container, section, section_title, section_subtitle, header, title, subtitle, footer,
+        card, drawer, sheet, dialog,
+        cell, thumbnail, row, list, carousel, grid, datagrid, column_header, cover, icon, avatar,
+        button, link, context_menu, menu, menu_item, tab, breadcrumb, pagination, stepper,
+        field, search_field, checkbox, radio, radio_group, switch, slider, chip, segment,
+        dropdown, option, date_picker, upload,
+        status, label, badge, dot, progress, spinner, skeleton, toast, banner, tooltip, error]
+
+states:
+  # Suffix only when active. The order below is the chaining order.
+  markers: [selected, checked, greyed, disabled, expanded, error]
+  # Always suffixed. Keys: a full base id, a part name, or a type (looked up in that order).
+  values:
+    switch: [on, off]
+    column_header: [asc, desc]
+    # productcell_favorite_button: [on, off]
+
+helper:
+  name: testId                     # reused if found in the project
+
+platforms:
+  android: { attribute: resource-id, compose: testTag }
+  ios: { attribute: accessibilityIdentifier }
+  react_native: { attribute: testID }
+  flutter: { attribute: "Semantics.identifier" }
+  web: { attribute: data-testid, strategy: testid_everywhere }   # or role_first
+
+registry:
+  # Components shared in code, never prefixed by a screen.
+  common_components: {}
+    # header: [container, title, back_button]
+  # Parts reused inside several entity components; they take the component prefix.
+  shared_parts: []                 # e.g. [context_menu]
+  # Known entity components and their parts.
+  components: {}
+    # productcell: [cover, title, subtitle, favorite_button, context_menu]

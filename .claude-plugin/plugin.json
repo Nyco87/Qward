@@ -1,0 +1,10 @@
+{
+  "name": "qward",
+  "version": "0.1.0",
+  "description": "The Quality toolkit your AI agent was missing: skills for refinement, test design, automation and defects.",
+  "author": { "name": "Nyco87", "url": "https://github.com/Nyco87" },
+  "homepage": "https://nyco87.github.io/Qward/",
+  "repository": "https://github.com/Nyco87/Qward",
+  "license": "MIT",
+  "keywords": ["qa", "quality", "testing", "test-automation", "skills"]
+}
