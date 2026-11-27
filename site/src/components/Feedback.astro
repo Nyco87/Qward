@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ROUTES, T, type Lang } from '../i18n';
-import { feedbackUrl } from '../site.config';
+import { FEEDBACK_URL } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,14 +20,14 @@ const fr = lang === 'fr';
       <ul class="feedback-fields">
         {fr ? (
           <>
-            <li><strong>Le skill concerné</strong>, ou « le pack » pour une remarque générale</li>
+            <li><strong>Le skill concerné</strong>, choisi dans la liste, ou le pack en général</li>
             <li><strong>Ce que vous avez demandé</strong> : la phrase exacte, si possible</li>
             <li><strong>Ce que vous attendiez</strong>, et <strong>ce qui s'est passé</strong></li>
             <li>La plateforme ou l'outil, si ça compte (Android, web, Playwright…)</li>
           </>
         ) : (
           <>
-            <li><strong>The skill concerned</strong>, or "the pack" for a general remark</li>
+            <li><strong>The skill concerned</strong>, picked from the list, or the pack in general</li>
             <li><strong>What you asked</strong>: the exact prompt, if possible</li>
             <li><strong>What you expected</strong>, and <strong>what happened</strong></li>
             <li>The platform or tool, when it matters (Android, web, Playwright…)</li>
@@ -39,10 +39,7 @@ const fr = lang === 'fr';
       <p>{fr
         ? "Le formulaire s'ouvre sur GitHub (un compte est nécessaire). Le retour est public : retirez toute donnée confidentielle, noms d'entreprise ou de produit, URL internes, code que vous ne pouvez pas partager. Vous pouvez écrire en français."
         : 'The form opens on GitHub (an account is needed). Feedback is public: remove any confidential data, company or product names, internal URLs, code you cannot share.'}</p>
-      <p style="margin-top: 24px"><a class="btn btn-primary" href={feedbackUrl()}>{fr ? 'Ouvrir le formulaire' : 'Open the form'}</a></p>
-      <p>{fr
-        ? 'Depuis la page d’un skill, le lien « Donner un avis sur ce skill » ouvre le même formulaire avec le skill déjà rempli.'
-        : 'From a skill page, the "Give feedback on this skill" link opens the same form with the skill already filled in.'}</p>
+      <p style="margin-top: 24px"><a class="btn btn-primary" href={FEEDBACK_URL}>{fr ? 'Ouvrir le formulaire' : 'Open the form'}</a></p>
     </div>
   </div>
 </Base>

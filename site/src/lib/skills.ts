@@ -5,6 +5,7 @@
 //   - a declared template missing from skills/<name>/templates/ or from examples/,
 //     or FR and EN pages declaring different templates
 //   - a page citing an unpublished skill (link to a skill route, or a skill-like name in backticks)
+//   - the skill list of the feedback form (.github/ISSUE_TEMPLATE/feedback.yml) differing from the published skills
 import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -15,6 +16,7 @@ import { DEFAULT_ICON_ORDER } from './icons';
 const SITE_DIR = process.cwd();
 const SKILLS_DIR = path.resolve(SITE_DIR, '..', 'skills');
 const CONTENT_DIR = path.resolve(SITE_DIR, 'src', 'content', 'skills');
+const FEEDBACK_FORM = path.resolve(SITE_DIR, '..', '.github', 'ISSUE_TEMPLATE', 'feedback.yml');
 
 export const HEADINGS: Record<Lang, { problem: string; when: string; triggers: string; notFor: string; what: string; example: string }> = {
   fr: { problem: 'Le problème', when: "Quand l'utiliser", triggers: 'Il se déclenche sur', notFor: 'Pas pour', what: "Ce qu'il fait", example: 'Exemple' },
@@ -81,6 +83,16 @@ async function build(): Promise<Map<string, SkillPage>> {
   }
   for (const name of pageNames) {
     if (!published.includes(name)) errors.push(`pages of '${name}' exist but skills/${name}/SKILL.md does not`);
+  }
+
+  if (fs.existsSync(FEEDBACK_FORM)) {
+    const form = fs.readFileSync(FEEDBACK_FORM, 'utf-8').replace(/\r\n/g, '\n');
+    const block = /# BEGIN published skills[^\n]*\n([\s\S]*?)\n\s*# END published skills/.exec(form);
+    const listed = block ? [...block[1].matchAll(/^\s*-\s*(\S+)\s*$/gm)].map((m) => m[1]).sort() : null;
+    if (!listed) errors.push('feedback form: published skills block (BEGIN / END markers) not found');
+    else if (listed.join(',') !== [...published].sort().join(',')) {
+      errors.push(`feedback form lists [${listed.join(', ')}] but the published skills are [${[...published].sort().join(', ')}]`);
+    }
   }
 
   const pages = new Map<string, SkillPage>();

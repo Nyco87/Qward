@@ -10,12 +10,16 @@ body:
         Merci de prendre ce temps : chaque retour est lu et sert à améliorer les skills. Vous pouvez écrire en français.
 
         **Before you post**: this issue is public. Remove any confidential data (company or product names, internal URLs, real code you cannot share).
-  - type: input
+  - type: dropdown
     id: skill
     attributes:
       label: Skill
-      description: The skill concerned (for example testability-locators), or "the pack" for a general remark.
-      placeholder: testability-locators
+      description: The skill concerned, or "The pack in general" for a general remark.
+      options:
+        # BEGIN published skills (written by the workshop sync, do not edit by hand)
+        - testability-locators
+        # END published skills
+        - The pack in general
     validations:
       required: true
   - type: dropdown

@@ -7,18 +7,8 @@ export const LINKS = {
   templatesBase: 'https://github.com/Nyco87/Qward/blob/main/skills',
 };
 
-/**
- * New issue from the feedback form (.github/ISSUE_TEMPLATE/feedback.yml), prefilled through
- * URL parameters named after the form field ids.
- */
-export function feedbackUrl(skill?: string): string {
-  const q = new URLSearchParams({ template: 'feedback.yml' });
-  if (skill) {
-    q.set('skill', skill);
-    q.set('title', `[Feedback] ${skill}: `);
-  }
-  return `${LINKS.repo}/issues/new?${q.toString()}`;
-}
+/** New issue from the feedback form (.github/ISSUE_TEMPLATE/feedback.yml). */
+export const FEEDBACK_URL = `${LINKS.repo}/issues/new?template=feedback.yml`;
 
 export const INSTALL = ['/plugin marketplace add Nyco87/Qward', '/plugin install qward@qward'];
 

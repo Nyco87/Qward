@@ -48,7 +48,6 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'English version',
-    skillFeedback: 'Donner un avis sur ce skill',
   },
   en: {
     skills: 'Skills',
@@ -87,6 +86,5 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'Version française',
-    skillFeedback: 'Give feedback on this skill',
   },
 } as const;

@@ -148,8 +148,6 @@ pre.code { margin: 16px 0 0; padding: 18px 20px; border-radius: var(--radius-sm)
 .meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
 .badge { padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--bg-0); font-weight: 700; }
 .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(198, 185, 218, 0.45); color: var(--text-2); }
-.skill-feedback { margin: 18px 0 0; font-size: 15px; }
-.skill-feedback a { display: inline-flex; align-items: center; min-height: 44px; }
 .skill-section { margin-top: 64px; }
 .skill-section h2 { font-size: 36px; font-weight: 700; }
 .skill-section > .body { margin-top: 14px; max-width: 780px; font-size: 18px; color: var(--text-2); }
