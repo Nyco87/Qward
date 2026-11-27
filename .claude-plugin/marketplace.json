@@ -1,6 +1,6 @@
 {
   "name": "qward",
-  "owner": { "name": "Nyco87", "url": "https://github.com/Nyco87" },
+  "owner": { "name": "Nicolas Morellet", "url": "https://github.com/Nyco87" },
   "metadata": {
     "description": "Qward: Quality skills for AI coding agents."
   },
