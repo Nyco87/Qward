@@ -1,0 +1,12 @@
+# Prompts typed in the terminal block of the home page, in this order (always in English).
+# Edit freely: no code change needed.
+- id: selectors
+  text: "Add test selectors to the Notifications screen"
+- id: risks
+  text: "Which risks should we cover on this story?"
+- id: cases
+  text: "Write test cases for the checkout flow"
+- id: e2e
+  text: "Why did last night's E2E run fail?"
+- id: bug
+  text: "Turn this crash into a clean bug report"

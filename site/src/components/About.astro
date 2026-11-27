@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES, T, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const fr = lang === 'fr';
+---
+<Base lang={lang} title={`${t.about} · Qward`} description={fr ? 'À propos de Qward.' : 'About Qward.'} alt={ROUTES.about} current="about">
+  <div class="wrap page">
+    <h1>{t.about}</h1>
+    <div class="prose">
+      <p class="todo">{fr ? '[À COMPLÉTER : contenu de la page À propos]' : '[TO COMPLETE: content of the About page]'}</p>
+    </div>
+  </div>
+</Base>

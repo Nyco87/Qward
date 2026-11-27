@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES, T, type Lang } from '../i18n';
+import { INSTALL, href } from '../site.config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const fr = lang === 'fr';
+---
+<Base lang={lang} title={`${t.start} · Qward`} description={fr ? 'Installer Qward dans Claude Code et lancer un premier skill.' : 'Install Qward in Claude Code and run a first skill.'} alt={ROUTES.start} current="start">
+  <div class="wrap page">
+    <h1>{t.start}</h1>
+    <p class="lead">{fr
+      ? "Qward s'installe comme un plugin de Claude Code. Chaque skill se déclenche ensuite tout seul quand votre demande correspond à son usage."
+      : 'Qward installs as a Claude Code plugin. Each skill then triggers on its own when your request matches what it is for.'}</p>
+
+    <div class="prose">
+      <h2>{fr ? 'Installer le pack' : 'Install the pack'}</h2>
+      <p>{fr ? 'Dans Claude Code, ajoutez la marketplace Qward puis installez le plugin :' : 'In Claude Code, add the Qward marketplace, then install the plugin:'}</p>
+      <pre class="code" lang="en"><code>{INSTALL.join('\n')}</code></pre>
+      <p>{fr
+        ? <>Sans plugin, copiez le dossier <code>skills/&lt;nom&gt;/</code> du repo dans le dossier <code>.claude/skills/</code> de votre projet.</>
+        : <>Without the plugin, copy the <code>skills/&lt;name&gt;/</code> folder of the repository into the <code>.claude/skills/</code> folder of your project.</>}</p>
+
+      <h2>{fr ? 'Remplir les templates' : 'Fill the templates'}</h2>
+      <p>{fr
+        ? "Chaque page de skill liste ses templates, avec un exemple rempli et le template vide à télécharger. Ils fonctionnent sans config : chaque clé a une valeur par défaut. Adaptez-les à votre projet et versionnez-les avec le code."
+        : 'Each skill page lists its templates, with a filled example and the blank template to download. Skills work without config: every key has a default. Adapt the templates to your project and version them with the code.'}</p>
+
+      <h2>{fr ? 'Lancer une demande' : 'Ask for something'}</h2>
+      <p>{fr
+        ? <>Demandez en langage naturel, dans votre langue, par exemple <em>« ajoute les sélecteurs de test sur l'écran Notifications »</em>. Le skill annonce ce qu'il va toucher, puis rend son résultat : relisez le diff et le rapport avant de valider.</>
+        : <>Ask in plain language, for example <em>"add test selectors to the Notifications screen"</em>. The skill announces what it will touch, then delivers its result: review the diff and the report before accepting.</>}</p>
+      <p><a href={href(`${lang}/#skills`)}>{t.browse} →</a></p>
+    </div>
+  </div>
+</Base>

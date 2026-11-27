@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { T, type Lang } from '../i18n';
+import { LINKS, href, isPlaceholder } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Route of this page in each language (without base path), for the FR / EN switch. */
+  alt: Record<Lang, string>;
+  current?: 'skills' | 'start' | 'about';
+}
+const { lang, title, description, alt, current } = Astro.props;
+const t = T[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
+  <link rel="alternate" hreflang={other} href={href(alt[other])} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap" aria-label={t.nav}>
+      <a class="brand" href={href(`${lang}/`)}><Logo /><span>Qward</span></a>
+      <div class="menu">
+        <a href={href(`${lang}/#skills`)} aria-current={current === 'skills' ? 'page' : undefined}>{t.skills}</a>
+        <a href={href(lang === 'fr' ? 'fr/demarrage/' : 'en/getting-started/')} aria-current={current === 'start' ? 'page' : undefined}>{t.start}</a>
+        <a href={LINKS.feedback} class={isPlaceholder(LINKS.feedback) ? 'placeholder' : undefined}>{t.feedback}</a>
+        <a href={LINKS.repo}>{t.github}</a>
+        <a href={href(lang === 'fr' ? 'fr/a-propos/' : 'en/about/')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
+        <div class="lang" role="group" aria-label={t.langLabel}>
+          {lang === 'fr' ? <strong aria-current="true">FR</strong> : <a href={href(alt.fr)} hreflang="fr" lang="fr" aria-label="Version française">FR</a>}
+          <span class="sep" aria-hidden="true">/</span>
+          {lang === 'en' ? <strong aria-current="true">EN</strong> : <a href={href(alt.en)} hreflang="en" lang="en" aria-label="English version">EN</a>}
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="note">{t.footer}</div>
+      <div class="socials">
+        <a href={LINKS.linkedin} aria-label={t.linkedinLabel} class={isPlaceholder(LINKS.linkedin) ? 'placeholder' : undefined}>
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path fill="#F4EFFA" fill-rule="evenodd" d="M4 0h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM5 9.5v9h3v-9zM6.5 4.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.5 9.5v9h3v-4.7c0-1.4.6-2.2 1.7-2.2s1.5.8 1.5 2.2v4.7h3v-5.4c0-2.6-1.4-3.8-3.4-3.8-1.4 0-2.3.6-2.8 1.4V9.5z"></path></svg>
+        </a>
+        <a href={LINKS.githubProfile} aria-label={t.githubLabel}>
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#F4EFFA"></rect><path transform="translate(3.6 3.6) scale(0.7)" fill="#3F2E5A" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

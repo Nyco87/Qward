@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Terminal from './Terminal.astro';
+import { ROUTES, T, type Lang } from '../i18n';
+import { href } from '../site.config';
+import { skillsOf } from '../lib/skills';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const activities = await getCollection('activities');
+const skills = await skillsOf(lang);
+const [before, after] = t.homeTitle.split(t.homeTitleAccent);
+const [sBefore, sAfter] = t.stepsTitle.split(t.stepsAccent);
+---
+<Base lang={lang} title={`Qward · ${t.homeTitle}`} description={t.homeLead} alt={ROUTES.home}>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>{before}<span class="accent">{t.homeTitleAccent}</span>{after}</h1>
+      <p class="lead">{t.homeLead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#skills">{t.browse}</a>
+        <a class="btn btn-ghost" href={href(ROUTES.start[lang])}>{t.start}</a>
+      </div>
+    </div>
+    <Terminal label={t.examplePrompts} />
+  </section>
+
+  <section id="skills" class="band band-2">
+    <div class="wrap">
+      <h2>{t.activitiesTitle}</h2>
+      <div class="cards">
+        {activities.map((a) => {
+          const list = skills.filter((s) => s.data.activity === a.id);
+          return (
+            <div class="card">
+              <div>
+                <h3>{a.data.label[lang]}</h3>
+                <div class="sub">{a.data.subtitle[lang]}</div>
+              </div>
+              {list.length === 0 && <div class="soon">{t.comingSoon}</div>}
+              {list.map((s) => (
+                <a class="skill-link" href={href(ROUTES.skill(s.name)[lang])}>
+                  <span class="mono">{s.name}</span>
+                  <span class="desc">{s.data.tagline}</span>
+                </a>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="band band-3">
+    <div class="wrap">
+      <h2>{sBefore}<span class="accent">{t.stepsAccent}</span>{sAfter}</h2>
+      <div class="steps">
+        {t.steps.map(([title, text], i) => (
+          <div class="step">
+            <div class="num" aria-hidden="true">{i + 1}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { HEADINGS, skillsOf, type SkillPage } from '../lib/skills';
+import { iconSvg } from '../lib/icons';
+import { ROUTES, T, type Lang } from '../i18n';
+import { href } from '../site.config';
+
+interface Props { page: SkillPage }
+const { page } = Astro.props;
+const lang: Lang = page.lang;
+const t = T[lang];
+const h = HEADINGS[lang];
+const activities = await getCollection('activities');
+const skills = await skillsOf(lang);
+const activity = activities.find((a) => a.id === page.data.activity)!;
+const sep = lang === 'fr' ? ' : ' : ': ';
+const typeLabel = page.data.type === 'agent' ? t.agent : t.skill;
+---
+<Base lang={lang} title={`${page.name} · Qward`} description={page.data.tagline} alt={ROUTES.skill(page.name)} current="skills">
+  <div class="wrap skill-layout">
+    <nav class="sidebar" aria-label={t.sidebar}>
+      {activities.map((a) => {
+        const list = skills.filter((s) => s.data.activity === a.id);
+        return (
+          <div class="act">
+            <div class="act-title">{a.data.label[lang]}</div>
+            {list.length === 0 ? (
+              <span class="upcoming">{t.upcoming}</span>
+            ) : (
+              <ul>
+                {list.map((s) => (
+                  <li><a href={href(ROUTES.skill(s.name)[lang])} aria-current={s.name === page.name ? 'page' : undefined}>{s.name}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+
+    <article>
+      <nav class="crumbs" aria-label={t.breadcrumb}>
+        <ol>
+          <li><a href={href(`${lang}/#skills`)}>{t.skills}</a></li>
+          <li>{activity.data.label[lang]}</li>
+          <li aria-current="page">{page.name}</li>
+        </ol>
+      </nav>
+
+      <header class="skill-head">
+        <h1>{page.name}</h1>
+        <p class="tagline">{page.data.tagline}</p>
+        <div class="meta">
+          <span class="badge">{typeLabel} · v{page.data.version}</span>
+          <span>{page.data.audience}</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>{page.data.platforms.join(' · ')}</span>
+        </div>
+      </header>
+
+      <section class="skill-section">
+        <h2>{h.problem}</h2>
+        <div class="body" set:html={page.problemHtml} />
+      </section>
+
+      <section class="skill-section">
+        <h2>{h.when}</h2>
+        <div class="when">
+          <div class="box">
+            <h3>{h.triggers}</h3>
+            <Fragment set:html={page.triggersHtml} />
+          </div>
+          <div class="box not">
+            <h3>{h.notFor}</h3>
+            <Fragment set:html={page.notForHtml} />
+          </div>
+        </div>
+      </section>
+
+      <section class="skill-section">
+        <h2>{h.what}</h2>
+        <ul class="what">
+          {page.what.map((w) => (
+            <li>
+              <span class="ico" set:html={iconSvg(w.icon)} />
+              <div><strong>{w.title}</strong><span set:html={w.html} /></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {page.templates.length > 0 && (
+        <section class="skill-section">
+          <h2>{t.templatesTitle}</h2>
+          <ul class="tpl-list">
+            {page.templates.map((tpl) => <li><code>{tpl.file}</code>{sep}{tpl.summary}</li>)}
+          </ul>
+          <div class="tabs" data-copied={t.copied} data-copy={t.copy}>
+            <div class="tablist" role="tablist" aria-label={t.templatesTitle}>
+              {page.templates.map((tpl, i) => (
+                <button type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tpl.file}</button>
+              ))}
+            </div>
+            {page.templates.map((tpl, i) => (
+              <div class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+                <div class="panel-bar">
+                  <span><strong>{t.who}</strong>{sep}{tpl.who}</span>
+                  <span class="tools">
+                    <a href={tpl.blankUrl}>{t.download}</a>
+                    <button type="button" class="copy">{t.copy}</button>
+                  </span>
+                </div>
+                <pre aria-label={`${t.filledExample}${sep}${tpl.file}`}><code>{tpl.example}</code></pre>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="skill-section example">
+        <h2>{h.example}</h2>
+        <div class="body" set:html={page.exampleHtml} />
+      </section>
+    </article>
+  </div>
+</Base>
+
+<script>
+  for (const tabs of document.querySelectorAll<HTMLElement>('.tabs')) {
+    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...tabs.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const select = (i: number) => {
+      buttons.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const k = (i + d + buttons.length) % buttons.length;
+        select(k);
+        buttons[k].focus();
+      });
+    });
+    for (const panel of panels) {
+      const btn = panel.querySelector<HTMLButtonElement>('.copy');
+      const code = panel.querySelector('pre')?.textContent ?? '';
+      btn?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(code); } catch { return; }
+        btn.textContent = tabs.dataset.copied ?? 'Copied';
+        setTimeout(() => { btn.textContent = tabs.dataset.copy ?? 'Copy'; }, 1600);
+      });
+    }
+  }
+</script>

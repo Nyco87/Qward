@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import { INSTALL } from '../site.config';
+
+interface Props { label: string }
+const { label } = Astro.props;
+const prompts = (await getCollection('prompts')).map((p) => p.data.text);
+---
+<div class="terminal">
+  <div class="terminal-bar">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m6 9 3 3-3 3"></path><path d="M12 15h5"></path></svg>
+    Terminal
+  </div>
+  <pre lang="en"><span class="comment"># setup</span>
+{INSTALL.join('\n')}
+
+<span class="comment"># in your app repository</span></pre>
+  <div class="terminal-prompt" lang="en">
+    <p class="sr-only">{label}: {prompts.join(' · ')}</p>
+    <span aria-hidden="true"><span class="gt">&gt;</span> <span class="typed" data-prompts={JSON.stringify(prompts)}>{prompts[0]}</span><span class="cursor"></span></span>
+  </div>
+</div>
+
+<script>
+  // Types each prompt letter by letter (~40 ms per character), holds it ~1.8 s, then the next.
+  // With prefers-reduced-motion, the first prompt stays as rendered, without animation.
+  const el = document.querySelector<HTMLElement>('.terminal-prompt .typed');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (el && !reduce.matches) {
+    const prompts: string[] = JSON.parse(el.dataset.prompts || '[]');
+    let p = 0;
+    let n = 0;
+    const tick = () => {
+      if (reduce.matches) { el.textContent = prompts[0]; return; }
+      const text = prompts[p] || '';
+      if (n < text.length) {
+        n += 1;
+        el.textContent = text.slice(0, n);
+        setTimeout(tick, 40);
+      } else {
+        setTimeout(() => { p = (p + 1) % prompts.length; n = 0; el.textContent = ''; tick(); }, 1800);
+      }
+    };
+    if (prompts.length) { el.textContent = ''; tick(); }
+  }
+</script>

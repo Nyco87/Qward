@@ -1,0 +1,22 @@
+---
+import { href } from '../site.config';
+const fr = href('fr/');
+const en = href('en/');
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qward</title>
+  <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  <meta http-equiv="refresh" content={`0; url=${fr}`} />
+  <script is:inline define:vars={{ fr, en }}>
+    location.replace((navigator.language || '').toLowerCase().startsWith('fr') ? fr : en);
+  </script>
+  <style>body{margin:0;background:#231930;color:#F4EFFA;font-family:system-ui,sans-serif;padding:32px}a{color:#DDBEF5}</style>
+</head>
+<body>
+  <p><a href={fr}>Français</a> · <a href={en}>English</a></p>
+</body>
+</html>

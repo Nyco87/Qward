@@ -1,0 +1,10 @@
+---
+import SkillPage from '../../../components/SkillPage.astro';
+import { skillsOf, type SkillPage as Page } from '../../../lib/skills';
+
+export async function getStaticPaths() {
+  return (await skillsOf('fr')).map((page) => ({ params: { name: page.name }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+---
+<SkillPage page={page} />
