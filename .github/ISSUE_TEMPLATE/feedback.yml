@@ -1,0 +1,49 @@
+name: Feedback on a skill
+description: Tell what worked, what did not, and what would make a skill more useful.
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Every piece of feedback is read and helps improve the skills.
+        Merci de prendre ce temps : chaque retour est lu et sert à améliorer les skills. Vous pouvez écrire en français.
+
+        **Before you post**: this issue is public. Remove any confidential data (company or product names, internal URLs, real code you cannot share).
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill concerned (for example testability-locators), or "the pack" for a general remark.
+      placeholder: testability-locators
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of feedback
+      options:
+        - It did not do what I expected
+        - It triggered when it should not, or did not trigger
+        - An idea to improve it
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Your feedback
+      description: What you asked (the prompt), what you expected, what happened. Platform and tool if relevant.
+      placeholder: |
+        I asked: "add the selectors to the Settings screen"
+        I expected: …
+        It did: …
+    validations:
+      required: true
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: I removed any confidential data from this issue.
+          required: true

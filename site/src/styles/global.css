@@ -124,6 +124,8 @@ h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.03em; line-heigh
 .prose p, .prose li { color: var(--text-2); }
 .prose strong { color: var(--text); }
 pre.code { margin: 16px 0 0; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 14.5px; line-height: 1.7; overflow-x: auto; color: var(--text); }
+.feedback-fields { margin: 12px 0 0; padding-left: 20px; color: var(--text-2); }
+.feedback-fields li { margin-top: 6px; }
 .todo { padding: 18px 20px; border-radius: var(--radius-sm); border: 1px dashed var(--text-3); color: var(--text-2); }
 
 /* ---------- skill page (colors and shapes of the validated mock-up) ---------- */
@@ -146,6 +148,8 @@ pre.code { margin: 16px 0 0; padding: 18px 20px; border-radius: var(--radius-sm)
 .meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
 .badge { padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--bg-0); font-weight: 700; }
 .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(198, 185, 218, 0.45); color: var(--text-2); }
+.skill-feedback { margin: 18px 0 0; font-size: 15px; }
+.skill-feedback a { display: inline-flex; align-items: center; min-height: 44px; }
 .skill-section { margin-top: 64px; }
 .skill-section h2 { font-size: 36px; font-weight: 700; }
 .skill-section > .body { margin-top: 14px; max-width: 780px; font-size: 18px; color: var(--text-2); }

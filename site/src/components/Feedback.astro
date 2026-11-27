@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES, T, type Lang } from '../i18n';
+import { feedbackUrl } from '../site.config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const fr = lang === 'fr';
+---
+<Base lang={lang} title={`${t.feedback} · Qward`} description={fr ? 'Aidez à améliorer les skills de Qward.' : 'Help improve the Qward skills.'} alt={ROUTES.feedback} current="feedback">
+  <div class="wrap page">
+    <h1>{t.feedback}</h1>
+    <p class="lead">{fr
+      ? "Les skills de Qward s'améliorent avec vos cas réels. Un déclenchement raté, un nom d'identifiant discutable, une sortie qui ne vous sert pas : chaque retour est lu."
+      : 'Qward skills get better with your real cases. A missed trigger, a questionable identifier name, an output that does not help you: every piece of feedback is read.'}</p>
+
+    <div class="prose">
+      <h2>{fr ? 'Ce qui aide le plus' : 'What helps most'}</h2>
+      <ul class="feedback-fields">
+        {fr ? (
+          <>
+            <li><strong>Le skill concerné</strong>, ou « le pack » pour une remarque générale</li>
+            <li><strong>Ce que vous avez demandé</strong> : la phrase exacte, si possible</li>
+            <li><strong>Ce que vous attendiez</strong>, et <strong>ce qui s'est passé</strong></li>
+            <li>La plateforme ou l'outil, si ça compte (Android, web, Playwright…)</li>
+          </>
+        ) : (
+          <>
+            <li><strong>The skill concerned</strong>, or "the pack" for a general remark</li>
+            <li><strong>What you asked</strong>: the exact prompt, if possible</li>
+            <li><strong>What you expected</strong>, and <strong>what happened</strong></li>
+            <li>The platform or tool, when it matters (Android, web, Playwright…)</li>
+          </>
+        )}
+      </ul>
+
+      <h2>{fr ? 'Envoyer un retour' : 'Send feedback'}</h2>
+      <p>{fr
+        ? "Le formulaire s'ouvre sur GitHub (un compte est nécessaire). Le retour est public : retirez toute donnée confidentielle, noms d'entreprise ou de produit, URL internes, code que vous ne pouvez pas partager. Vous pouvez écrire en français."
+        : 'The form opens on GitHub (an account is needed). Feedback is public: remove any confidential data, company or product names, internal URLs, code you cannot share.'}</p>
+      <p style="margin-top: 24px"><a class="btn btn-primary" href={feedbackUrl()}>{fr ? 'Ouvrir le formulaire' : 'Open the form'}</a></p>
+      <p>{fr
+        ? 'Depuis la page d’un skill, le lien « Donner un avis sur ce skill » ouvre le même formulaire avec le skill déjà rempli.'
+        : 'From a skill page, the "Give feedback on this skill" link opens the same form with the skill already filled in.'}</p>
+    </div>
+  </div>
+</Base>

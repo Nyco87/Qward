@@ -6,6 +6,7 @@ export const ROUTES = {
   home: { fr: 'fr/', en: 'en/' },
   start: { fr: 'fr/demarrage/', en: 'en/getting-started/' },
   about: { fr: 'fr/a-propos/', en: 'en/about/' },
+  feedback: { fr: 'fr/feedback/', en: 'en/feedback/' },
   skill: (name: string) => ({ fr: `fr/skills/${name}/`, en: `en/skills/${name}/` }),
 };
 
@@ -47,6 +48,7 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'English version',
+    skillFeedback: 'Donner un avis sur ce skill',
   },
   en: {
     skills: 'Skills',
@@ -85,5 +87,6 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'Version française',
+    skillFeedback: 'Give feedback on this skill',
   },
 } as const;

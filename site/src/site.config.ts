@@ -4,9 +4,21 @@ export const LINKS = {
   repo: 'https://github.com/Nyco87/Qward',
   githubProfile: 'https://github.com/Nyco87',
   linkedin: 'https://www.linkedin.com/in/nicolas-morellet/',
-  feedback: '[FEEDBACK-URL]',
   templatesBase: 'https://github.com/Nyco87/Qward/blob/main/skills',
 };
+
+/**
+ * New issue from the feedback form (.github/ISSUE_TEMPLATE/feedback.yml), prefilled through
+ * URL parameters named after the form field ids.
+ */
+export function feedbackUrl(skill?: string): string {
+  const q = new URLSearchParams({ template: 'feedback.yml' });
+  if (skill) {
+    q.set('skill', skill);
+    q.set('title', `[Feedback] ${skill}: `);
+  }
+  return `${LINKS.repo}/issues/new?${q.toString()}`;
+}
 
 export const INSTALL = ['/plugin marketplace add Nyco87/Qward', '/plugin install qward@qward'];
 

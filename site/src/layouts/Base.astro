@@ -10,7 +10,7 @@ interface Props {
   description: string;
   /** Route of this page in each language (without base path), for the FR / EN switch. */
   alt: Record<Lang, string>;
-  current?: 'skills' | 'start' | 'about';
+  current?: 'skills' | 'start' | 'about' | 'feedback';
 }
 const { lang, title, description, alt, current } = Astro.props;
 const t = T[lang];
@@ -37,7 +37,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
       <div class="menu">
         <a href={href(`${lang}/#skills`)} aria-current={current === 'skills' ? 'page' : undefined}>{t.skills}</a>
         <a href={href(lang === 'fr' ? 'fr/demarrage/' : 'en/getting-started/')} aria-current={current === 'start' ? 'page' : undefined}>{t.start}</a>
-        <a href={LINKS.feedback} class={isPlaceholder(LINKS.feedback) ? 'placeholder' : undefined}>{t.feedback}</a>
+        <a href={href(lang === 'fr' ? 'fr/feedback/' : 'en/feedback/')} aria-current={current === 'feedback' ? 'page' : undefined}>{t.feedback}</a>
         <a href={LINKS.repo}>{t.github}</a>
         <a href={href(lang === 'fr' ? 'fr/a-propos/' : 'en/about/')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
         <div class="lang" role="group" aria-label={t.langLabel}>

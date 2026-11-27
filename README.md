@@ -39,7 +39,7 @@ scripts/lint_skills.py          structural lint of the skills
 
 ## Feedback
 
-[FEEDBACK — link to come]
+Feedback goes through the [feedback form](https://github.com/Nyco87/Qward/issues/new?template=feedback.yml) (GitHub issue). It is public: remove any confidential data first.
 
 ## License
 
