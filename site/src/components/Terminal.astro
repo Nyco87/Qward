@@ -4,7 +4,7 @@ import { INSTALL } from '../site.config';
 
 interface Props { label: string }
 const { label } = Astro.props;
-const prompts = (await getCollection('prompts')).map((p) => p.data.text);
+const prompts = (await getCollection('prompts')).sort((a, b) => a.data.order - b.data.order).map((p) => p.data.text);
 ---
 <div class="terminal">
   <div class="terminal-bar">

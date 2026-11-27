@@ -1,12 +1,18 @@
-# Prompts typed in the terminal block of the home page, in this order (always in English).
+# Prompts typed in the terminal block of the home page (always in English); `order` sets the sequence.
+# With reduced motion, the first one is shown without animation.
 # Edit freely: no code change needed.
 - id: selectors
+  order: 1
   text: "Add test selectors to the Notifications screen"
 - id: risks
+  order: 2
   text: "Which risks should we cover on this story?"
 - id: cases
+  order: 3
   text: "Write test cases for the checkout flow"
 - id: e2e
+  order: 4
   text: "Why did last night's E2E run fail?"
 - id: bug
+  order: 5
   text: "Turn this crash into a clean bug report"

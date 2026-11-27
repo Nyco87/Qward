@@ -28,7 +28,7 @@ Aucun plan de sélecteurs n'est fait en amont. Quand les devs pensent à en mett
 - « Ajoute les testTags sur l'écran Notifications en suivant notre convention »
 - « Rends l'écran Profil testable pour Appium, il n'y a aucun resource-id »
 - « Voici le plan des sélecteurs de l'écran Player, applique-le dans le code »
-- « Audit the test IDs in this repo and list the ones that break our naming convention »
+- « Vérifie les identifiants de test du repo et liste ceux qui ne suivent pas notre convention »
 - « Génère notre fichier de convention à partir des identifiants déjà présents dans l'app »
 - « Quel identifiant je mets sur le switch « lecture automatique » de l'écran Queue ? »
 - Un simple « ajoute les sélecteurs » en fin de session, sur l'écran qu'on vient de coder
@@ -58,4 +58,4 @@ Le dev vient de coder l'écran Notifications d'une app Android en Compose et dem
 | Case de consentement, cochée et en erreur | `notifications_consent_checkbox_checked_error` |
 | Message d'erreur du consentement | `notifications_consent_error` |
 
-Deux anciens identifiants sont renommés (`notif_freq_2` portait un index) et listés en ancien → nouveau pour mettre à jour les page objects. La carte d'aperçu, absente du plan, reçoit un nom proposé que l'équipe qualité valide. Le rapport complet est dans l'onglet `report.md` ci-dessous.
+Deux anciens identifiants sont renommés (`notif_freq_2` portait un index) et listés en ancien → nouveau pour mettre à jour les page objects. La carte d'aperçu, absente du plan, reçoit un nom proposé que l'équipe qualité valide. Le rapport complet est dans l'onglet `report.md` des templates, plus haut.

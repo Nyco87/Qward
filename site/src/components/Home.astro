@@ -9,7 +9,7 @@ import { skillsOf } from '../lib/skills';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
-const activities = await getCollection('activities');
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
 const skills = await skillsOf(lang);
 const [before, after] = t.homeTitle.split(t.homeTitleAccent);
 const [sBefore, sAfter] = t.stepsTitle.split(t.stepsAccent);

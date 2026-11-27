@@ -11,7 +11,7 @@ const { page } = Astro.props;
 const lang: Lang = page.lang;
 const t = T[lang];
 const h = HEADINGS[lang];
-const activities = await getCollection('activities');
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
 const skills = await skillsOf(lang);
 const activity = activities.find((a) => a.id === page.data.activity)!;
 const sep = lang === 'fr' ? ' : ' : ': ';

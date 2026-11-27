@@ -58,4 +58,4 @@ A developer has just coded the Notifications screen of an Android app in Compose
 | Consent checkbox, checked and in error | `notifications_consent_checkbox_checked_error` |
 | Consent error message | `notifications_consent_error` |
 
-Two existing identifiers are renamed (`notif_freq_2` carried an index) and listed as old → new so page objects can be updated. The preview card, missing from the plan, gets a proposed name for the Quality team to validate. The full report is in the `report.md` tab below.
+Two existing identifiers are renamed (`notif_freq_2` carried an index) and listed as old → new so page objects can be updated. The preview card, missing from the plan, gets a proposed name for the Quality team to validate. The full report is in the `report.md` tab of the templates, above.

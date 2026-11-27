@@ -28,6 +28,7 @@ const skills = defineCollection({
 const activities = defineCollection({
   loader: file('src/content/activities.yml'),
   schema: z.object({
+    order: z.number(),
     label: z.object({ fr: z.string(), en: z.string() }),
     subtitle: z.object({ fr: z.string(), en: z.string() }),
   }),
@@ -35,7 +36,7 @@ const activities = defineCollection({
 
 const prompts = defineCollection({
   loader: file('src/content/terminal-prompts.yml'),
-  schema: z.object({ text: z.string() }),
+  schema: z.object({ order: z.number(), text: z.string() }),
 });
 
 export const collections = { skills, activities, prompts };

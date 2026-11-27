@@ -1,14 +1,18 @@
-# The four Quality activities of the site, in display order.
+# The four Quality activities of the site; `order` sets the display order.
 # A skill page names its activity with `activity: <id>`.
 - id: refinement-risks
+  order: 1
   label: { fr: "Refinement & risques", en: "Refinement & risks" }
   subtitle: { fr: "Avant le premier test", en: "Before the first test" }
 - id: test-design
+  order: 2
   label: { fr: "Conception des tests", en: "Test design" }
   subtitle: { fr: "Des cas clairs et justifiés", en: "Clear, justified test cases" }
 - id: automation
+  order: 3
   label: { fr: "Automatisation", en: "Automation" }
   subtitle: { fr: "Du code testable aux tests écrits", en: "From testable code to written tests" }
 - id: defects
+  order: 4
   label: { fr: "Défauts", en: "Defects" }
   subtitle: { fr: "Du test rouge au ticket trié", en: "From a red test to a triaged ticket" }
