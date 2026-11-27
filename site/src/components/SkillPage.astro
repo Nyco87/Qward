@@ -53,9 +53,8 @@ const typeLabel = page.data.type === 'agent' ? t.agent : t.skill;
         <p class="tagline">{page.data.tagline}</p>
         <div class="meta">
           <span class="badge">{typeLabel} · v{page.data.version}</span>
-          <span>{page.data.audience}</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <span>{page.data.platforms.join(' · ')}</span>
+          <span class="pill">{page.data.audience}</span>
+          <span class="pill">{page.data.platforms.join(' · ')}</span>
         </div>
       </header>
 

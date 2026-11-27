@@ -3,7 +3,7 @@
 export const LINKS = {
   repo: 'https://github.com/Nyco87/Qward',
   githubProfile: 'https://github.com/Nyco87',
-  linkedin: '[LINKEDIN-URL]',
+  linkedin: 'https://www.linkedin.com/in/nicolas-morellet/',
   feedback: '[FEEDBACK-URL]',
   templatesBase: 'https://github.com/Nyco87/Qward/blob/main/skills',
 };

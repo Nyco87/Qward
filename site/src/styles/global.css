@@ -126,59 +126,65 @@ h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.03em; line-heigh
 pre.code { margin: 16px 0 0; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 14.5px; line-height: 1.7; overflow-x: auto; color: var(--text); }
 .todo { padding: 18px 20px; border-radius: var(--radius-sm); border: 1px dashed var(--text-3); color: var(--text-2); }
 
-/* ---------- skill page ---------- */
-.skill-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; padding-block: 48px 88px; }
-.sidebar { position: sticky; top: 24px; align-self: start; font-size: 15px; }
-.sidebar .act { margin-top: 22px; }
-.sidebar .act:first-child { margin-top: 0; }
-.sidebar .act-title { font-weight: 700; color: var(--text); }
-.sidebar ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.sidebar li a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 14px; color: var(--text-2); }
+/* ---------- skill page (colors and shapes of the validated mock-up) ---------- */
+.skill-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 48px 96px; }
+.sidebar { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 28px; }
+.sidebar .act-title { font-family: var(--font-title); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.sidebar ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.sidebar li a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 14px; color: var(--text-2); }
 .sidebar li a:hover { color: var(--text); background: rgba(221, 190, 245, 0.08); }
-.sidebar li a[aria-current='page'] { background: var(--bg-4); color: var(--text); border: 1px solid rgba(221, 190, 245, 0.4); }
-.sidebar .upcoming { display: block; padding: 8px 12px; color: var(--text-3); font-size: 14px; }
-.crumbs { font-size: 14px; color: var(--text-3); }
+.sidebar li a[aria-current='page'] { background: var(--bg-4); color: var(--text); }
+.sidebar .upcoming { display: block; margin-top: 8px; color: var(--text-3); font-size: 15px; }
+.crumbs { font-size: 15px; color: var(--accent); }
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--text-3); }
-.crumbs a { color: var(--text-2); }
-.skill-head h1 { margin-top: 14px; font-family: var(--font-mono); font-size: clamp(30px, 4.5vw, 44px); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.skill-head .tagline { margin: 14px 0 0; font-size: 21px; line-height: 1.45; color: var(--text-2); max-width: 760px; }
-.meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 15px; color: var(--text-2); }
-.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(221, 190, 245, 0.14); color: var(--accent); font-weight: 600; font-size: 14px; }
-.meta .dot { color: var(--text-3); }
+.crumbs li + li::before { content: '/'; margin-right: 6px; }
+.crumbs a { color: var(--accent); }
+.crumbs a:hover { color: var(--text); }
+.crumbs [aria-current='page'] { color: var(--text); }
+.skill-head h1 { margin-top: 20px; font-family: var(--font-mono); font-size: clamp(30px, 5vw, 48px); line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; color: var(--accent); overflow-wrap: anywhere; }
+.skill-head .tagline { margin: 16px 0 0; font-size: 21px; line-height: 1.45; color: var(--text-2); max-width: 760px; }
+.meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
+.badge { padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--bg-0); font-weight: 700; }
+.pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(198, 185, 218, 0.45); color: var(--text-2); }
 .skill-section { margin-top: 64px; }
-.skill-section h2 { font-size: 34px; font-weight: 700; }
-.skill-section > .body { margin-top: 18px; max-width: 780px; color: var(--text-2); }
+.skill-section h2 { font-size: 36px; font-weight: 700; }
+.skill-section > .body { margin-top: 14px; max-width: 780px; font-size: 18px; color: var(--text-2); }
 .skill-section > .body p { margin: 0 0 12px; }
-.skill-section > .body table + p, .skill-section > .body p + table { margin-top: 18px; }
-.when { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.when .box { padding: 24px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid rgba(255, 255, 255, 0.08); }
-.when .box.not { background: transparent; border-style: dashed; border-color: rgba(198, 185, 218, 0.35); }
-.when h3 { font-family: var(--font-body); font-size: 17px; letter-spacing: 0; font-weight: 700; }
-.when ul { margin: 12px 0 0; padding-left: 20px; color: var(--text-2); }
-.when li { margin-top: 8px; }
-.what { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; max-width: 860px; }
-.what li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 20px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid rgba(255, 255, 255, 0.08); }
-.what .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(221, 190, 245, 0.14); color: var(--accent); }
-.what strong { display: block; color: var(--text); font-size: 18px; }
-.what span { color: var(--text-2); }
-.tpl-list { margin: 18px 0 0; padding-left: 20px; color: var(--text-2); }
-.tpl-list li { margin-top: 6px; }
+.skill-section :not(pre) > code { padding: 0; background: none; border-radius: 0; color: var(--text); font-size: 0.92em; }
+.when { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.when .box { padding: 24px; border-radius: 14px; background: var(--bg-2); border: 1px solid rgba(255, 255, 255, 0.1); }
+.when h3 { font-family: var(--font-body); font-size: 17px; letter-spacing: 0; font-weight: 700; color: var(--accent); }
+.when .box.not h3 { color: var(--text-2); }
+.when ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45; color: var(--text); }
+.when .box.not ul { color: var(--text-2); }
+.what { list-style: none; margin: 20px 0 0; padding: 0; border-radius: 14px; background: var(--bg-2); border: 1px solid rgba(255, 255, 255, 0.1); }
+.what li { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; padding: 24px; }
+.what li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.what .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--bg-4); color: var(--accent); }
+.what li > div { flex: 1 1 280px; min-width: 0; }
+.what strong { display: block; color: var(--text); font-size: 19px; font-weight: 700; }
+.what span { display: block; margin-top: 6px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.tpl-list { margin: 16px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.5; color: var(--text-2); }
+.tpl-list code { font-family: var(--font-mono); color: var(--text); background: none; padding: 0; }
 .tabs { margin-top: 24px; }
-.tablist { display: flex; flex-wrap: wrap; gap: 10px; }
+.tablist { display: flex; flex-wrap: wrap; gap: 8px; }
 .tablist button { min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); cursor: pointer; font: 500 14px var(--font-mono); background: transparent; color: var(--text-2); border: 1px solid rgba(221, 190, 245, 0.25); }
 .tablist button[aria-selected='true'] { background: var(--bg-4); color: var(--text); border-color: var(--accent); }
-.panel { margin-top: 14px; border-radius: var(--radius); background: var(--code-bg); border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
-.panel-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 12px 10px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; color: var(--text-2); }
+.panel { margin-top: 12px; border-radius: 14px; background: var(--code-bg); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; }
+.panel-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px 10px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 15px; color: var(--text-2); }
 .panel-bar .tools { display: flex; gap: 8px; align-items: center; }
 .panel-bar a, .panel-bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm); font: 500 14px var(--font-body); }
 .panel-bar button { cursor: pointer; background: var(--accent); color: var(--bg-0); border: 0; font-weight: 700; }
 .panel-bar a { color: var(--accent); border: 1px solid rgba(221, 190, 245, 0.3); }
 .panel pre { margin: 0; padding: 20px; max-height: 520px; overflow: auto; font-size: 14px; line-height: 1.65; color: var(--text); }
-.example table, .prose table { margin-top: 18px; width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
-.example th, .example td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.example th { color: var(--text); font-weight: 700; }
+.example .body { max-width: none; }
+.example table, .prose table { margin-top: 20px; width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; display: block; overflow-x: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.example th, .example td { text-align: left; padding: 12px 18px; vertical-align: top; }
+.example tr + tr td, .example tbody tr:first-child td { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.example th { color: var(--text); font-weight: 700; background: var(--bg-2); }
 .example td { color: var(--text-2); }
+.example td code { font-family: var(--font-mono); color: var(--text); }
+.skill-section > .body table + p { margin-top: 18px; }
 
 @media (max-width: 900px) {
   .skill-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
