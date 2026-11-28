@@ -1,0 +1,53 @@
+# Tags and releases the pack when a sync pull request (branch sync/...) is merged into main.
+# The sync (publish-to-qward.yml, in the private workshop, launched by hand) has already written
+# the pack version in .claude-plugin/plugin.json and its entry in CHANGELOG.md.
+# Assets: one zip per skill (<name>-<version>.zip, a single folder <name>/) and
+# qward-skills-v<version>.zip with every skill folder. Built by scripts/build_release.py.
+name: Release
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'sync/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the merged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the zips and the release notes
+        run: python scripts/build_release.py "$RUNNER_TEMP/release"
+
+      - name: Tag and create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          dir="$RUNNER_TEMP/release"
+          version="$(cat "$dir/version.txt")"
+          tag="v${version}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null; then
+            echo "::notice::Tag ${tag} already exists: no new release (was the pack version raised by the sync?)"
+            exit 0
+          fi
+          gh release create "$tag" --target "$SHA" --title "Qward ${tag}" \
+            --notes-file "$dir/notes.md" "$dir"/*.zip
