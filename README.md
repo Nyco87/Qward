@@ -35,9 +35,11 @@ Without the plugin: copy `skills/<name>/` into the `.claude/skills/` folder of y
 
 ## Skills
 
+<!-- BEGIN skills (written by the workshop sync, do not edit by hand) -->
 | Skill | Version | Activity | What it does |
 | --- | --- | --- | --- |
-| [`testability-locators`](skills/testability-locators/SKILL.md) | 0.2.0 | Automation | Adds, fixes and audits test identifiers in app code following the team naming convention, so UI automation gets stable selectors |
+| [`testability-locators`](skills/testability-locators/SKILL.md) | 0.2.0 | Automation | Stable, consistent test identifiers, set while the screen is being coded |
+<!-- END skills -->
 
 ## Repository layout
 
