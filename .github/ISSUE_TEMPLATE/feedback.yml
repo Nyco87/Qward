@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time. Every piece of feedback is read and helps improve the skills.
-        Merci de prendre ce temps : chaque retour est lu et sert à améliorer les skills. Vous pouvez écrire en français.
+        Feedback can be written in English or in French.
 
         **Before you post**: this issue is public. Remove any confidential data (company or product names, internal URLs, real code you cannot share).
   - type: dropdown
