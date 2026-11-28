@@ -1,10 +1,24 @@
-# Qward
+<p align="center">
+  <img src="site/public/favicon.svg" alt="Qward logo" width="96" height="96">
+</p>
 
-**The Quality toolkit your AI agent was missing.**
+<h1 align="center">Qward</h1>
+
+<p align="center"><strong>The Quality toolkit your AI agent was missing.</strong></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Nyco87/Qward?color=DDBEF5&labelColor=231930"></a>
+  <a href="https://github.com/Nyco87/Qward/actions/workflows/deploy-site.yml"><img alt="Site deployment" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/deploy-site.yml?branch=main&label=site&labelColor=231930"></a>
+  <a href="https://github.com/Nyco87/Qward/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/ci.yml?branch=main&label=CI&labelColor=231930"></a>
+  <a href="https://github.com/Nyco87/Qward/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/Nyco87/Qward?label=last%20update&color=DDBEF5&labelColor=231930"></a>
+  <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-DDBEF5?labelColor=231930"></a>
+</p>
+
+---
 
 Qward is a pack of ready-to-use skills for AI coding agents (Claude Code first), covering the Quality activities of a product team: refinement and risks, test design, automation and defects. Each skill comes with its templates and a page that explains when to use it.
 
-Site: https://nyco87.github.io/Qward/ (French and English).
+🌐 https://nyco87.github.io/Qward/
 
 ## Install
 
@@ -21,9 +35,9 @@ Without the plugin: copy `skills/<name>/` into the `.claude/skills/` folder of y
 
 ## Skills
 
-| Skill | Activity | What it does |
-| --- | --- | --- |
-| [`testability-locators`](skills/testability-locators/SKILL.md) | Automation | Adds, fixes and audits test identifiers in app code following the team naming convention, so UI automation gets stable selectors |
+| Skill | Version | Activity | What it does |
+| --- | --- | --- | --- |
+| [`testability-locators`](skills/testability-locators/SKILL.md) | 0.2.0 | Automation | Adds, fixes and audits test identifiers in app code following the team naming convention, so UI automation gets stable selectors |
 
 ## Repository layout
 
