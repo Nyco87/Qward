@@ -7,11 +7,11 @@
 <p align="center"><strong>The Quality toolkit your AI agent was missing.</strong></p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Nyco87/Qward?color=DDBEF5&labelColor=231930"></a>
-  <a href="https://github.com/Nyco87/Qward/actions/workflows/deploy-site.yml"><img alt="Site deployment" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/deploy-site.yml?branch=main&label=site&labelColor=231930"></a>
-  <a href="https://github.com/Nyco87/Qward/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/ci.yml?branch=main&label=CI&labelColor=231930"></a>
-  <a href="https://github.com/Nyco87/Qward/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/Nyco87/Qward?label=last%20update&color=DDBEF5&labelColor=231930"></a>
-  <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-DDBEF5?labelColor=231930"></a>
+  <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white"></a>
+  <a href="https://github.com/Nyco87/Qward/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
+  <a href="https://github.com/Nyco87/Qward/actions/workflows/deploy-site.yml"><img alt="Site deployment" src="https://img.shields.io/github/actions/workflow/status/Nyco87/Qward/deploy-site.yml?branch=main&label=site&logo=githubpages&logoColor=white"></a>
+  <a href="https://github.com/Nyco87/Qward/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/Nyco87/Qward?label=last%20update"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Nyco87/Qward"></a>
 </p>
 
 ---
