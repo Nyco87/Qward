@@ -120,6 +120,10 @@ h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.03em; line-heigh
 .page h1 { font-size: clamp(40px, 6vw, 60px); font-weight: 800; }
 .page .lead { color: var(--text-2); font-size: 20px; max-width: 720px; }
 .prose { max-width: 760px; }
+/* 31em ≈ 65–70 characters per line in DM Sans (the ch unit is wider than the average letter) */
+.about-text { max-width: 31em; margin-top: 40px; color: var(--text); font-size: 18px; line-height: 1.7; }
+.about-text p { margin: 0 0 1.4em; }
+.about-text a { text-decoration: underline; text-underline-offset: 3px; }
 .prose h2 { margin-top: 48px; font-size: 32px; font-weight: 700; }
 .prose p, .prose li { color: var(--text-2); }
 .prose strong { color: var(--text); }
