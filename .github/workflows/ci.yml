@@ -33,5 +33,7 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - name: Build the site (fails on a missing page, template or unknown activity)
+      - name: Test the site helpers (skill status)
+        run: npm test
+      - name: Build the site (fails on a missing page, template, unknown activity or skill status)
         run: npm run build

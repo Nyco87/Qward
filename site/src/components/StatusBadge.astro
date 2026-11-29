@@ -1,0 +1,28 @@
+---
+// Status badge of a skill, from metadata.status of its SKILL.md (src/lib/status.ts).
+//   beta        "Bêta" / "Beta"; md: link to the Feedback page, with a ↗ arrow
+//   deprecated  "Obsolète · voir <skill>" / "Deprecated · see <skill>"; md: link to the replacing skill
+//   stable      nothing
+// size "sm" (home cards) is a plain span: the whole skill row is already a link.
+// size "md" (skill page header) is a link. Never shown in the sidebar.
+import { ROUTES, T, type Lang } from '../i18n';
+import { href } from '../site.config';
+import type { SkillStatus } from '../lib/status';
+
+interface Props { status: SkillStatus; lang: Lang; size: 'sm' | 'md' }
+const { status, lang, size } = Astro.props;
+const t = T[lang];
+const cls = `status status-${size} status-${status.status}`;
+---
+{status.status === 'beta' && (size === 'md' ? (
+  <a class={cls} href={href(ROUTES.feedback[lang])} title={t.statusBetaTitle}>
+    {t.statusBeta}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+  </a>
+) : (
+  <span class={cls}>{t.statusBeta}</span>
+))}
+{status.status === 'deprecated' && status.replacedBy && (size === 'md' ? (
+  <a class={cls} href={href(ROUTES.skill(status.replacedBy)[lang])}>{t.statusDeprecated} <span class="mono">{status.replacedBy}</span></a>
+) : (
+  <span class={cls}>{t.statusDeprecated} <span class="mono">{status.replacedBy}</span></span>
+))}

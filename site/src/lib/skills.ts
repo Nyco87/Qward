@@ -6,12 +6,14 @@
 //     or FR and EN pages declaring different templates
 //   - a page citing an unpublished skill (link to a skill route, or a skill-like name in backticks)
 //   - the skill list of the feedback form (.github/ISSUE_TEMPLATE/feedback.yml) differing from the published skills
+//   - a missing or unknown metadata.status in SKILL.md, or a deprecated skill without a published replaced-by (src/lib/status.ts)
 import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
 import type { Lang } from '../i18n';
 import { DEFAULT_ICON_ORDER } from './icons';
+import { skillStatus, type SkillStatus } from './status';
 
 const SITE_DIR = process.cwd();
 const SKILLS_DIR = path.resolve(SITE_DIR, '..', 'skills');
@@ -32,6 +34,8 @@ export interface SkillPage {
   name: string;
   lang: Lang;
   data: CollectionEntry<'skills'>['data'];
+  /** From metadata.status (and replaced-by) of skills/<name>/SKILL.md. */
+  status: SkillStatus;
   problemHtml: string;
   triggersHtml: string;
   notForHtml: string;
@@ -75,6 +79,9 @@ async function build(): Promise<Map<string, SkillPage>> {
     ? fs.readdirSync(SKILLS_DIR).filter((d) => fs.existsSync(path.join(SKILLS_DIR, d, 'SKILL.md')))
     : [];
   const pageNames = new Set(entries.map((e) => e.id.split('/')[0]));
+  const statuses = new Map<string, SkillStatus>(
+    published.map((name) => [name, skillStatus(name, fs.readFileSync(path.join(SKILLS_DIR, name, 'SKILL.md'), 'utf-8'), published, errors)]),
+  );
 
   for (const name of published) {
     for (const lang of ['fr', 'en'] as Lang[]) {
@@ -167,6 +174,7 @@ async function build(): Promise<Map<string, SkillPage>> {
       name,
       lang,
       data: entry.data,
+      status: statuses.get(name) ?? { status: 'stable' },
       problemHtml: md(secs.find((s) => s.title === h.problem)?.body ?? ''),
       triggersHtml: md(child(h.triggers)),
       notForHtml: md(child(h.notFor)),

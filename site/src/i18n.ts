@@ -48,6 +48,9 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'English version',
+    statusBeta: 'Bêta',
+    statusBetaTitle: 'Ce skill est en bêta : donnez votre avis',
+    statusDeprecated: 'Obsolète · voir',
   },
   en: {
     skills: 'Skills',
@@ -86,5 +89,8 @@ export const T = {
     skill: 'Skill',
     agent: 'Agent',
     langSwitch: 'Version française',
+    statusBeta: 'Beta',
+    statusBetaTitle: 'This skill is in beta: share your feedback',
+    statusDeprecated: 'Deprecated · see',
   },
 } as const;
