@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { HEADINGS, skillsOf, type SkillPage } from '../lib/skills';
 import { iconSvg } from '../lib/icons';
+import StatusBadge from './StatusBadge.astro';
 import { ROUTES, T, type Lang } from '../i18n';
 import { href } from '../site.config';
 
@@ -53,6 +54,7 @@ const typeLabel = page.data.type === 'agent' ? t.agent : t.skill;
         <p class="tagline">{page.data.tagline}</p>
         <div class="meta">
           <span class="badge">{typeLabel} · v{page.data.version}</span>
+          <StatusBadge status={page.status} lang={lang} size="md" />
           <span class="pill">{page.data.audience}</span>
           <span class="pill">{page.data.platforms.join(' · ')}</span>
         </div>

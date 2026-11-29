@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Terminal from './Terminal.astro';
+import StatusBadge from './StatusBadge.astro';
 import { ROUTES, T, type Lang } from '../i18n';
 import { href } from '../site.config';
 import { skillsOf } from '../lib/skills';
@@ -42,7 +43,10 @@ const [sBefore, sAfter] = t.stepsTitle.split(t.stepsAccent);
               {list.length === 0 && <div class="soon">{t.comingSoon}</div>}
               {list.map((s) => (
                 <a class="skill-link" href={href(ROUTES.skill(s.name)[lang])}>
-                  <span class="mono">{s.name}</span>
+                  <span class="skill-row">
+                    <span class="mono">{s.name}</span>
+                    <StatusBadge status={s.status} lang={lang} size="sm" />
+                  </span>
                   <span class="desc">{s.data.tagline}</span>
                 </a>
               ))}
