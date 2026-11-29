@@ -7,4 +7,4 @@ Once again, our role is changing: it's no longer just about checking, but about 
 That's what Qward is for: open source skills that bring these guardrails to your AI agent, at every stage of the development cycle. I add new ones regularly, so everyone can try them in their own context.
 
 The skills are in beta, and real code is where they'll get better: your feedback is welcome!
-→ [Feedback]
+[Feedback →]

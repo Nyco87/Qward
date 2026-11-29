@@ -14,12 +14,13 @@ const fr = lang === 'fr';
 const entry = await getEntry('pages', `about.${lang}`);
 if (!entry?.body) throw new Error(`src/content/pages/about.${lang}.md is missing or empty`);
 
-// "→ [Feedback]" in the text links to the Feedback page of the same language;
-// the arrow takes the link color and is hidden from screen readers.
-if (!entry.body.includes('→ [Feedback]')) throw new Error(`about.${lang}.md: the "→ [Feedback]" link is missing`);
+// "[Feedback →]" in the text links to the Feedback page of the same language,
+// arrow included, like the arrow links of the Getting started page.
+const LINK = '[Feedback →]';
+if (!entry.body.includes(LINK)) throw new Error(`about.${lang}.md: the "${LINK}" link is missing`);
 // breaks: a line break in the file is a line break on the page.
 const html = marked.parse(
-  entry.body.replaceAll('→ [Feedback]', `<span class="about-arrow" aria-hidden="true">→</span> [Feedback](${href(ROUTES.feedback[lang])})`),
+  entry.body.replaceAll(LINK, `${LINK}(${href(ROUTES.feedback[lang])})`),
   { async: false, breaks: true },
 ) as string;
 ---

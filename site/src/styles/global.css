@@ -122,10 +122,7 @@ h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.03em; line-heigh
 .prose { max-width: 760px; }
 /* 31em ≈ 65–70 characters per line in DM Sans (the ch unit is wider than the average letter) */
 .about-text { max-width: 31em; margin-top: 40px; color: var(--text); font-size: 18px; line-height: 1.7; }
-.about-text p { margin: 0 0 1.4em; }
-.about-text a { text-decoration: underline; text-underline-offset: 3px; }
-.about-arrow { color: var(--accent); }
-.prose h2 { margin-top: 48px; font-size: 32px; font-weight: 700; }
+.about-text p { margin: 0 0 1.4em; }.prose h2 { margin-top: 48px; font-size: 32px; font-weight: 700; }
 .prose p, .prose li { color: var(--text-2); }
 .prose strong { color: var(--text); }
 pre.code { margin: 16px 0 0; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 14.5px; line-height: 1.7; overflow-x: auto; color: var(--text); }
