@@ -1,0 +1,38 @@
+# unit-test-review: configuration of the bookshop team (example).
+# Saved as .github/unit-test-review.config.yml in the app repository.
+# Only the keys that differ from the defaults are needed; the others are kept here for reference.
+
+# The team blocks the PR check on open 🔴 STATIC or EXECUTED findings. INFERRED never blocks.
+fail_on: critical
+
+# Default: 10 findings shown in the comment.
+max_findings: 10
+
+# The team writes its PRs in English.
+language: en
+
+# Only the Quality team and the tech leads can bypass a finding (UTR_ORG_TOKEN set in CI).
+bypass:
+  allowed: [bookshop/quality, bookshop/tech-leads]
+
+# The PR author never bypasses their own findings.
+allow_self_bypass: false
+
+# Defaults kept.
+istqb:
+  coverage_criterion: decision
+  mcdc_min_conditions: 3
+  cyclomatic_threshold: 10
+  boundary_values: 3
+
+# Stryker is installed in the web app: developers run it locally on the changed lines.
+mutation:
+  tool: stryker
+
+# Tickets live in Jira; locally, developers read them through their Atlassian connector.
+ticket:
+  key_pattern: "BOOK-\\d+"
+  provider: jira
+  base_url: "https://tickets.example.org"
+  acceptance_criteria_field: "Acceptance criteria"
+  token_env: UTR_TICKET_TOKEN

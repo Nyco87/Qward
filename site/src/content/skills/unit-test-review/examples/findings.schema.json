@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run": 2,
+  "head_sha": "4f2c9e1b7a3d5f6e8c0b2a4d6f8e0c2b4a6d8f0e",
+  "language": "en",
+  "stacks": ["ts-js"],
+  "findings": [
+    {
+      "id": "UTR-01", "key": "constant-assertion:cart.test.ts", "rule": "constant-assertion",
+      "severity": "critical", "label": "STATIC", "status": "partial",
+      "summary": "3 tests with a constant assertion", "first_run": 1,
+      "file": "cart.test.ts", "line": 41,
+      "tests": [
+        {"name": "applies the loyalty discount", "file": "cart.test.ts", "line": 41, "status": "fixed"},
+        {"name": "rounds to the cent", "file": "cart.test.ts", "line": 58, "status": "fixed"},
+        {"name": "ignores expired coupons", "file": "cart.test.ts", "line": 77, "status": "open"}
+      ]
+    },
+    {
+      "id": "UTR-02", "key": "untested-error-path:giftCard.ts:GiftCard.redeem", "rule": "untested-error-path",
+      "severity": "high", "label": "INFERRED", "status": "fixed",
+      "summary": "`GiftCard.redeem` error path not reached", "first_run": 1,
+      "file": "giftCard.ts", "line": 52
+    },
+    {
+      "id": "UTR-03", "key": "expectation-changed:shipping.test.ts:free delivery threshold", "rule": "expectation-changed",
+      "severity": "critical", "label": "INFERRED", "status": "bypassed",
+      "summary": "Free-delivery threshold changed from 30 € to 35 €", "first_run": 1,
+      "bypass": {"by": "quality-lead", "reason": "new threshold decided in BOOK-221"}
+    },
+    {
+      "id": "UTR-04", "key": "missing-boundaries:coupon.ts:applyCoupon", "rule": "missing-boundaries",
+      "severity": "high", "label": "INFERRED", "status": "open",
+      "summary": "`applyCoupon` boundaries not tested", "first_run": 1,
+      "ignored_bypass": "PR author"
+    },
+    {
+      "id": "UTR-05", "key": "weak-oracle:giftCard.test.ts:refunds the gift card balance", "rule": "weak-oracle",
+      "severity": "high", "label": "STATIC", "status": "open",
+      "summary": "Refund test checks only that a value exists", "first_run": 2,
+      "text": "`refunds the gift card balance` (giftCard.test.ts:88) · the only check is `expect(refund).toBeDefined()`: any refund passes, including a wrong amount.",
+      "file": "giftCard.test.ts", "line": 88
+    },
+    {
+      "id": "UTR-06", "key": "untested-branch:wishlist.ts:Wishlist.moveToCart", "rule": "untested-branch",
+      "severity": "high", "label": "INFERRED", "status": "open",
+      "summary": "Return value of `Wishlist.moveToCart` not checked", "first_run": 2,
+      "file": "wishlist.ts", "line": 34
+    },
+    {
+      "id": "UTR-07", "key": "vague-name:wishlist.test.ts", "rule": "vague-name",
+      "severity": "moderate", "label": "STATIC", "status": "open",
+      "summary": "Names that say nothing about the behaviour", "first_run": 2,
+      "tests": [
+        {"name": "test1", "file": "wishlist.test.ts", "line": 12, "status": "open"},
+        {"name": "test2", "file": "wishlist.test.ts", "line": 19, "status": "open"}
+      ]
+    }
+  ],
+  "suggestions": [
+    {"technique": "Error guessing", "text": "moving an out-of-stock book from the wishlist → false, the book stays in the wishlist and the cart is unchanged", "first_run": 2},
+    {"technique": "Boundary value analysis", "text": "cart of 49.99, 50 and 50.01 € with a coupon valid from 50 € → refused, accepted, accepted", "first_run": 2},
+    {"technique": "State transition", "text": "gift card refunded twice → the second refund is refused, the balance does not change", "first_run": 2}
+  ]
+}

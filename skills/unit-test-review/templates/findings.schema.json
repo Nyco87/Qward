@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "unit-test-review/findings.schema.json",
+  "title": "Unit test review findings",
+  "description": "Written by the skill to utr-findings.json at each CI run. The workflow script reads it to decide the icon, the check and the line comments; blocking never depends on the prose of the comment.",
+  "type": "object",
+  "required": ["schema_version", "run", "head_sha", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "run": {"type": "integer", "minimum": 1, "description": "Run number, as in the title."},
+    "head_sha": {"type": "string", "description": "Commit reviewed by this run."},
+    "language": {"type": "string", "description": "Language of the comment."},
+    "stacks": {"type": "array", "items": {"enum": ["ts-js", "python", "java-kotlin", "generic"]}},
+    "notes": {
+      "type": "array", "items": {"type": "string"},
+      "description": "One-line notes shown at the top: ticket that could not be read, UI tests not reviewed, other language."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Every finding of the PR, from run #1 to this run, with its current status. Findings beyond max_findings stay here even if the comment does not show them.",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["technique", "text"], "additionalProperties": false,
+        "properties": {
+          "technique": {"type": "string", "description": "ISTQB technique that produced the case."},
+          "text": {"type": "string", "description": "The case in plain words, no code."},
+          "first_run": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "outside_unit_level": {
+      "type": "array", "items": {"type": "string"},
+      "description": "Ticket criteria not checked by this review."
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["id", "key", "rule", "severity", "label", "status", "summary", "first_run"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^UTR-\\d{2,}$"},
+        "key": {"type": "string", "description": "Stable identity: rule + file + test, or rule + group. Used to match a finding across runs."},
+        "rule": {"type": "string", "description": "Rule id of references/anti-patterns.md, e.g. constant-assertion."},
+        "severity": {"enum": ["critical", "high", "moderate", "debt", "question"], "description": "critical 🔴, high 🟠, moderate 🟡, debt 🟢, question ❓."},
+        "label": {"enum": ["STATIC", "EXECUTED", "INFERRED"]},
+        "status": {"enum": ["open", "fixed", "partial", "bypassed"], "description": "As judged by the skill. The script treats bypassed as open when bypasses.json has no valid bypass for the id."},
+        "summary": {"type": "string", "description": "Short label used in the previous-findings table."},
+        "text": {"type": "string", "description": "Full sentence shown in the comment."},
+        "file": {"type": "string", "description": "Path of the line to comment on (🔴 and 🟠 only)."},
+        "line": {"type": "integer", "minimum": 1},
+        "first_run": {"type": "integer", "minimum": 1},
+        "tests": {
+          "type": "array",
+          "description": "Tests covered by the finding, each with its own status (groups).",
+          "items": {
+            "type": "object", "required": ["name", "status"], "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "file": {"type": "string"},
+              "line": {"type": "integer", "minimum": 1},
+              "status": {"enum": ["open", "fixed", "bypassed"]}
+            }
+          }
+        },
+        "bypass": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"by": {"type": "string"}, "reason": {"type": "string"}}
+        },
+        "ignored_bypass": {"type": "string", "description": "Why a bypass was ignored, as given by bypasses.json."}
+      }
+    }
+  }
+}

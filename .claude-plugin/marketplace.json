@@ -9,7 +9,7 @@
       "name": "qward",
       "source": "./",
       "description": "The Quality toolkit your AI agent was missing: skills for refinement, test design, automation and defects.",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "license": "MIT",
       "category": "testing"
     }

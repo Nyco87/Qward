@@ -3,8 +3,9 @@ name: testability-locators
 description: Adds, fixes and audits test identifiers in app code (Compose testTag / Android resource-id, iOS accessibilityIdentifier, React Native testID, Flutter keys, web data-testid) following the team naming convention, so UI automation gets stable selectors. Use when asked to add, fix, rename or name test ids or selectors, make a screen testable, apply a selector plan, check a plan or code against the convention, explain a convention rule, or derive the convention from existing ids, including a bare "add the selectors" at the end of a coding session. Do NOT use for writing UI tests (test-automation-writer), repairing broken selectors inside test code (selector-repair), or accessibility labels and audits (accessibility-audit).
 metadata:
   author: Nicolas Morellet
-  version: "0.2.0"
-  last-updated: "2026-11-12"
+  version: "1.0.0"
+  status: beta
+  last-updated: "2026-11-28"
 ---
 
 # Testability locators

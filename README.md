@@ -36,9 +36,11 @@ Without the plugin: copy `skills/<name>/` into the `.claude/skills/` folder of y
 ## Skills
 
 <!-- BEGIN skills (written by the workshop sync, do not edit by hand) -->
-| Skill | Version | Activity | What it does |
-| --- | --- | --- | --- |
-| [`testability-locators`](skills/testability-locators/SKILL.md) | 0.2.0 | Automation | Stable, consistent test identifiers, set while the screen is being coded |
+| Skill | Version | Status | Activity | What it does |
+| --- | --- | --- | --- | --- |
+| [`risk-analysis`](skills/risk-analysis/SKILL.md) | 1.0.0 | beta | Refinement & risks | The risk level of each ticket and how deeply to test it, right from refinement |
+| [`testability-locators`](skills/testability-locators/SKILL.md) | 1.0.0 | beta | Automation | Stable, consistent test identifiers, set while the screen is being coded |
+| [`unit-test-review`](skills/unit-test-review/SKILL.md) | 1.0.0 | beta | Automation | What the unit tests of a PR fail to protect, and the missing cases, before the merge |
 <!-- END skills -->
 
 ## Repository layout

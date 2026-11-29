@@ -1,8 +1,8 @@
 ---
 activity: automation
 type: skill
-version: 0.2.0
-audience: Pour le dev · maintenu par l'équipe qualité
+version: 1.0.0
+audience: Dev, QA
 platforms: [Android, iOS, React Native, Flutter, Web]
 tagline: Des identifiants de test stables et harmonisés, posés au moment où l'écran est codé
 templates:

@@ -1,6 +1,6 @@
 {
   "name": "qward",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "The Quality toolkit your AI agent was missing: skills for refinement, test design, automation and defects.",
   "author": { "name": "Nicolas Morellet", "url": "https://github.com/Nyco87" },
   "homepage": "https://nyco87.github.io/Qward/",
