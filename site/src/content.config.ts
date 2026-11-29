@@ -39,4 +39,14 @@ const prompts = defineCollection({
   schema: z.object({ order: z.number(), text: z.string() }),
 });
 
-export const collections = { skills, activities, prompts };
+// Hand-written pages of the site: src/content/pages/<page>.<lang>.md, entry id "<page>.<lang>".
+// Plain Markdown, no frontmatter: the text is kept exactly as written.
+const pages = defineCollection({
+  loader: glob({
+    pattern: '*.{fr,en}.md',
+    base: './src/content/pages',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+});
+
+export const collections = { skills, activities, prompts, pages };

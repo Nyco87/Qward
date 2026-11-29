@@ -1,17 +1,32 @@
 ---
+import { getEntry } from 'astro:content';
+import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
 import { ROUTES, T, type Lang } from '../i18n';
+import { href } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
 const fr = lang === 'fr';
+
+// Text of the page: src/content/pages/about.<lang>.md, kept word for word.
+const entry = await getEntry('pages', `about.${lang}`);
+if (!entry?.body) throw new Error(`src/content/pages/about.${lang}.md is missing or empty`);
+
+// "[Feedback →]" in the text links to the Feedback page of the same language,
+// arrow included, like the arrow links of the Getting started page.
+const LINK = '[Feedback →]';
+if (!entry.body.includes(LINK)) throw new Error(`about.${lang}.md: the "${LINK}" link is missing`);
+// breaks: a line break in the file is a line break on the page.
+const html = marked.parse(
+  entry.body.replaceAll(LINK, `${LINK}(${href(ROUTES.feedback[lang])})`),
+  { async: false, breaks: true },
+) as string;
 ---
-<Base lang={lang} title={`${t.about} · Qward`} description={fr ? 'À propos de Qward.' : 'About Qward.'} alt={ROUTES.about} current="about">
+<Base lang={lang} title={`${t.about} · Qward`} description={fr ? 'À propos de Qward et de son auteur.' : 'About Qward and its author.'} alt={ROUTES.about} current="about">
   <div class="wrap page">
     <h1>{t.about}</h1>
-    <div class="prose">
-      <p class="todo">{fr ? '[À COMPLÉTER : contenu de la page À propos]' : '[TO COMPLETE: content of the About page]'}</p>
-    </div>
+    <div class="prose about-text" set:html={html} />
   </div>
 </Base>
