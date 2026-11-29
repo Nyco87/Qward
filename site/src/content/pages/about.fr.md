@@ -6,4 +6,4 @@ Cette fois encore, notre rôle évolue : il ne s'agit plus seulement de vérifie
 
 C'est le but de Qward : des skills open source qui apportent ces garde-fous à votre agent IA, à chaque étape du cycle de développement. J'en ajoute régulièrement de nouveaux, pour que chacun puisse les essayer dans son propre contexte.
 
-Les skills sont en bêta, et c'est sur du vrai code qu'ils progresseront : vos retours sont les bienvenus sur la page [Feedback].
+Les skills sont en bêta, et c'est sur du vrai code qu'ils progresseront : vos retours sont les bienvenus ! → [Feedback]
