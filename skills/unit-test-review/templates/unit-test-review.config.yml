@@ -1,0 +1,59 @@
+# Team config of the unit test review.
+# Copy to .github/unit-test-review.config.yml in your repository and change what you need.
+# Every key is optional: a missing file or key takes the default shown here.
+# Owner: the Quality team, with the developer team.
+
+# Blocking. Which findings fail the GitHub check: none (advisory, default), critical (open 🔴),
+# high (open 🔴 or 🟠). Only STATIC or EXECUTED findings ever block; INFERRED never does.
+fail_on: none
+
+# Number of findings shown in the comment (🔴 then 🟠 first). The JSON keeps them all.
+max_findings: 10
+
+# Language of the comment: en, fr, or any language code the model writes.
+# The title, the UTR-xx ids and the bypass-utr command stay in English.
+language: en
+
+# Who can bypass a finding with a `bypass-utr` comment.
+bypass:
+  # Empty (default): anyone except the PR author. Otherwise GitHub logins or org/team slugs,
+  # e.g. [my-org/qa, my-org/leads, alice]. Team slugs need a token that can read the org
+  # teams (UTR_ORG_TOKEN in the workflow); without it, team members cannot be checked.
+  allowed: []
+
+# Can the PR author bypass their own findings? true is useful for a solo developer,
+# otherwise blocking can never be lifted. Read as true: true, yes, on (any case). Any other
+# value keeps false.
+allow_self_bypass: false
+
+# ISTQB settings (CTFL v4.0, CTAL-TTA v4.0).
+istqb:
+  # White-box criterion checked on the changed lines: statement, decision, mcdc.
+  coverage_criterion: decision
+  # MC/DC from this number of conditions in one decision (and always in a high-risk zone).
+  mcdc_min_conditions: 3
+  # Above this cyclomatic complexity, suggest splitting the function rather than adding tests.
+  cyclomatic_threshold: 10
+  # Boundary values per boundary: 3 (boundary - 1, boundary, boundary + 1) or 2.
+  boundary_values: 3
+
+# Tooled mutation on the changed lines: none (simulated mutation, default), stryker (TS/JS),
+# mutmut (Python), pit (Java/Kotlin). Locally, the skill runs the installed tool after asking;
+# in CI, the workflow must run it (the example of templates/ci/ does not).
+mutation:
+  tool: none
+
+# Linked ticket.
+ticket:
+  # Pattern of a ticket key in the PR title, branch, description and commits.
+  key_pattern: "[A-Z][A-Z0-9]+-\\d+"
+  # How to read the ticket: none (default), jira, github (GitHub issues of this repository).
+  # Locally, a connector of the session (Atlassian MCP, for example) is used first. In CI, the
+  # workflow must fetch the ticket (the example of templates/ci/ does not).
+  provider: none
+  # Base URL of the ticket tool, e.g. https://tickets.example.org
+  base_url: ""
+  # Name of the field that holds the acceptance criteria (Jira custom field), empty = description.
+  acceptance_criteria_field: ""
+  # Name of the environment variable that holds the ticket token (never the token itself).
+  token_env: UTR_TICKET_TOKEN

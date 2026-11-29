@@ -1,8 +1,8 @@
 ---
 activity: automation
 type: skill
-version: 0.2.0
-audience: For developers · maintained by the Quality team
+version: 1.0.0
+audience: Dev, QA
 platforms: [Android, iOS, React Native, Flutter, Web]
 tagline: Stable, consistent test identifiers, set while the screen is being coded
 templates:

@@ -3,6 +3,9 @@
 
 Checks, for every skills/<name>/SKILL.md:
   - frontmatter with `name` and `description`; name == folder name
+  - `metadata.version` in SemVer (X.Y.Z); `metadata.status` (beta, stable, deprecated)
+    absent below 1.0.0 (workshop versions) and required from 1.0.0 (published skills)
+  - CHANGELOG.md in the skill folder, with a `## <version>` entry for the current version
   - description <= 1024 chars, says when to use it and what not to use it for
   - SKILL.md body under 300 lines
   - every referenced local file exists (references/, templates/, evals/, markdown links)
@@ -35,6 +38,8 @@ TOOL_NAMES = {
     "sentry", "figma", "slack", "claude", "chatgpt", "copilot", "qward",
 }
 ROLE_SUFFIX = re.compile(r"(?:er|or)$")
+SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+STATUSES = ("beta", "stable", "deprecated")
 
 
 def check_name(name: str, owner: str, kind: str) -> tuple[list[str], list[str]]:
@@ -69,6 +74,42 @@ def read_front(text: str) -> tuple[dict[str, str], re.Match | None]:
     return dict(re.findall(r"^(\w+):\s*(.+)$", m.group(1), re.M)), m
 
 
+def read_metadata(text: str) -> dict[str, str]:
+    """Keys of the `metadata:` block of a SKILL.md frontmatter, quotes removed."""
+    m = re.match(r"^---\n(.*?)\n---\n", text.replace("\r\n", "\n"), re.S)
+    if not m:
+        return {}
+    block = re.search(r"^metadata:[ \t]*\n((?:[ \t]+.*\n?)*)", m.group(1) + "\n", re.M)
+    if not block:
+        return {}
+    pairs = re.findall(r"^[ \t]+([\w-]+):[ \t]*(.*?)[ \t]*$", block.group(1), re.M)
+    return {k: v.strip("\"'") for k, v in pairs}
+
+
+def check_version(skill_dir: Path, text: str) -> list[str]:
+    """Version, status and CHANGELOG of a skill. Returns errors."""
+    skill_md = skill_dir / "SKILL.md"
+    meta = read_metadata(text)
+    version, status = meta.get("version", ""), meta.get("status", "")
+    errors: list[str] = []
+    m = SEMVER.match(version)
+    if not m:
+        errors.append(f"{skill_md}: metadata.version '{version}' is not X.Y.Z" if version
+                      else f"{skill_md}: metadata.version missing")
+    elif m.group(1) == "0" and status:
+        errors.append(f"{skill_md}: metadata.status '{status}' set on {version}: no status below 1.0.0")
+    elif m.group(1) != "0" and status not in STATUSES:
+        errors.append(f"{skill_md}: metadata.status must be one of {', '.join(STATUSES)} from 1.0.0"
+                      + (f" (found '{status}')" if status else ""))
+    changelog = skill_dir / "CHANGELOG.md"
+    if not changelog.exists():
+        errors.append(f"{changelog}: missing")
+    elif m and not re.search(rf"^## \[?{re.escape(version)}\]?(?![\w.])",
+                             changelog.read_text(encoding="utf-8"), re.M):
+        errors.append(f"{changelog}: no '## {version}' entry for the current version")
+    return errors
+
+
 def lint_skill(skill_dir: Path, root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     skill_md = skill_dir / "SKILL.md"
@@ -86,6 +127,7 @@ def lint_skill(skill_dir: Path, root: Path = ROOT) -> list[str]:
         errors.append(f"{skill_md}: description must say when to use it ('Use when')")
     if "Do NOT use" not in desc:
         errors.append(f"{skill_md}: description must say what not to use it for ('Do NOT use')")
+    errors += check_version(skill_dir, text)
     body_lines = text[m.end():].count("\n")
     if body_lines >= 300:
         errors.append(f"{skill_md}: body has {body_lines} lines (max 299)")

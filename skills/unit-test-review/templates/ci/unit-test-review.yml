@@ -1,0 +1,259 @@
+# GitHub Actions workflow of the unit test review: an EXAMPLE to adapt to your team.
+# Copy to .github/workflows/unit-test-review.yml in your repository.
+# Why, how to set it up, and what it does not do: templates/ci/README.md.
+#
+# Before the first run:
+#   1. Put the skill folder in the repository at .claude/skills/unit-test-review/
+#      (from the release zip of the pack), or change SKILL_DIR below, and merge it into the
+#      base branch: the workflow only runs the skill and the script of the base branch.
+#   2. Add the secret ANTHROPIC_API_KEY.
+#   3. Optional: .github/unit-test-review.config.yml (see templates/unit-test-review.config.yml),
+#      the secret UTR_ORG_TOKEN (read:org) when bypass.allowed lists teams.
+#   4. Protect the review with CODEOWNERS on .github/ and .claude/, reviewed by the Quality team.
+#      On pull_request, GitHub runs the workflow file of the PR itself: only a required review
+#      of these folders stops a PR from changing the workflow that judges it.
+#
+# Not done by this example: reading the linked ticket, tooled mutation, PRs from forks.
+#
+# Who decides what:
+#   - utr_gate.py prepare  judges the bypass-utr comments and finds the previous run (no model);
+#   - the skill            reviews the tests and writes utr-comment.md and utr-findings.json;
+#   - utr_gate.py finalize decides the icon and the check from the JSON and fail_on (no model),
+#                          then this workflow posts the comment, the line comments and the check.
+#
+# Trusted files: the script, the skill, the config and .claude/ come from the base branch, never
+# from the PR. The script's inputs and outputs (bypasses, state) live in $RUNNER_TEMP, outside the
+# folder the model can write to, and are checked by hash before the decision.
+# Owner: the Quality team, with the developer team.
+
+name: Unit test review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]   # a bypass-utr comment re-runs the decision
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  checks: write
+  id-token: write   # token exchange of claude-code-action (its docs)
+
+env:
+  SKILL_DIR: .claude/skills/unit-test-review
+  CONFIG: .github/unit-test-review.config.yml
+  WORK: ${{ github.workspace }}/.utr
+  CHECK_NAME: Unit test review
+
+jobs:
+  review:
+    # PRs from forks are not reviewed in v1: GitHub gives them no secret and a read-only token.
+    if: >-
+      github.event_name == 'pull_request' && !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository ||
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, 'bypass-utr')   # first characters, no space before
+    # One group per PR and event: a new push cancels the review of the previous push, but a
+    # comment never cancels a review, and bypass runs queue behind each other.
+    concurrency:
+      group: unit-test-review-${{ github.event.pull_request.number || github.event.issue.number }}-${{ github.event_name }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Find the PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/$NUMBER" > pr.json
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(jq -r .head.sha pr.json)" >> "$GITHUB_OUTPUT"
+          echo "base_sha=$(jq -r .base.sha pr.json)" >> "$GITHUB_OUTPUT"
+          echo "author=$(jq -r .user.login pr.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false   # no token in .git/config for the model to read
+
+      - name: Take the trusted files from the base branch
+        env:
+          BASE_SHA: ${{ steps.pr.outputs.base_sha }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          mkdir -p "$TRUSTED/skill" "$TRUSTED/work"
+          if ! git cat-file -e "$BASE_SHA:$SKILL_DIR/templates/ci/utr_gate.py" 2>/dev/null; then
+            echo "::error::$SKILL_DIR is not on the base branch: merge the skill there first."
+            exit 1
+          fi
+          git archive "$BASE_SHA:$SKILL_DIR" | tar -x -C "$TRUSTED/skill"
+          if git cat-file -e "$BASE_SHA:$CONFIG" 2>/dev/null; then
+            git show "$BASE_SHA:$CONFIG" > "$TRUSTED/config.yml"
+          fi
+          # The model runs on the base copies too: .claude/ (settings, hooks, skills) and the config.
+          rm -rf .claude "$SKILL_DIR" "$CONFIG"
+          if git cat-file -e "$BASE_SHA:.claude" 2>/dev/null; then
+            mkdir -p .claude && git archive "$BASE_SHA:.claude" | tar -x -C .claude
+          fi
+          mkdir -p "$SKILL_DIR" && cp -R "$TRUSTED/skill/." "$SKILL_DIR/"
+          if [ -f "$TRUSTED/config.yml" ]; then cp "$TRUSTED/config.yml" "$CONFIG"; fi
+
+      - name: Prepare the inputs (previous run, bypasses, diffs)
+        id: prep
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UTR_ORG_TOKEN: ${{ secrets.UTR_ORG_TOKEN }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          mkdir -p "$WORK"
+          gh api --paginate --slurp "repos/${{ github.repository }}/issues/$NUMBER/comments" \
+            | jq 'add // []' > "$TRUSTED/comments.json"
+          python3 "$TRUSTED/skill/templates/ci/utr_gate.py" prepare \
+            --comments "$TRUSTED/comments.json" --pr-author "${{ steps.pr.outputs.author }}" \
+            --config "$TRUSTED/config.yml" --out-dir "$TRUSTED/work"
+          cp "$TRUSTED/work/"* "$WORK/"   # read-only copies for the model
+          gh pr diff "$NUMBER" > "$WORK/pr.diff"
+          gh pr view "$NUMBER" --json title,body,headRefName,commits,url \
+            --jq '"# \(.title)\n\n- Pull request: \(.url)\n- Branch: \(.headRefName)\n\n## Description\n\n\(.body)\n\n## Commits\n\n" + ([.commits[] | "- \(.oid[0:7]) \(.messageHeadline)"] | join("\n"))' \
+            > "$WORK/pr.md"
+          PREV=$(jq -r '.previous_sha // empty' "$TRUSTED/work/state.json")
+          if [ -n "$PREV" ] && git cat-file -e "$PREV^{commit}" 2>/dev/null; then
+            git diff "$PREV" "${{ steps.pr.outputs.head_sha }}" > "$WORK/run.diff"
+          fi
+          echo "run=$(jq -r .run "$TRUSTED/work/state.json")" >> "$GITHUB_OUTPUT"
+          echo "previous_sha=$PREV" >> "$GITHUB_OUTPUT"
+          echo "trusted_hash=$(cd "$TRUSTED" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Review the unit tests
+        if: github.event_name == 'pull_request'
+        continue-on-error: true   # a failed review still gets a comment and a check (invalid output)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: >-
+            --allowedTools "Skill,Read,Glob,Grep,Write" --permission-mode default
+          prompt: |
+            Use the unit-test-review skill in CI mode on this pull request.
+            Run number: ${{ steps.prep.outputs.run }}. Head commit: ${{ steps.pr.outputs.head_sha }}.
+            Inputs in .utr/: pr.diff (whole PR), pr.md (title, branch, description, commits),
+            bypasses.json, and when they exist previous-comment.md, previous-findings.json and
+            run.diff (changes since the previous run). The repository is checked out at the head.
+            Write .utr/utr-comment.md and .utr/utr-findings.json (templates/findings.schema.json).
+            Do not post anything on the PR: the workflow does it.
+
+      - name: Check that the trusted files were not changed
+        id: integrity
+        if: ${{ !cancelled() && steps.prep.outcome == 'success' }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          NOW=$(cd "$TRUSTED" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          if [ "$NOW" != "${{ steps.prep.outputs.trusted_hash }}" ]; then
+            echo "::error::The trusted files of the review changed during the run: no decision taken."
+            exit 1
+          fi
+
+      - name: Read the bypasses posted during the review
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.integrity.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UTR_ORG_TOKEN: ${{ secrets.UTR_ORG_TOKEN }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          # A bypass run skips while this review is in progress: take its bypass into account here.
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          gh api --paginate --slurp "repos/${{ github.repository }}/issues/$NUMBER/comments" \
+            | jq 'add // []' > "$TRUSTED/comments-late.json"
+          python3 "$TRUSTED/skill/templates/ci/utr_gate.py" prepare \
+            --comments "$TRUSTED/comments-late.json" --pr-author "${{ steps.pr.outputs.author }}" \
+            --config "$TRUSTED/config.yml" --out-dir "$TRUSTED/late" > /dev/null
+          cp "$TRUSTED/late/bypasses.json" "$TRUSTED/work/bypasses.json"
+
+      - name: Keep the previous review (bypass comment only)
+        id: keep
+        if: github.event_name == 'issue_comment'
+        env:
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          PREV: ${{ steps.prep.outputs.previous_sha }}
+        run: |
+          # A bypass changes the decision, not the review: reuse the previous findings, but only
+          # when they are the review of the current head. Otherwise the review of the new head is
+          # still running (it reads the bypasses again before deciding) or failed: change nothing.
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          if [ ! -f "$TRUSTED/work/previous-findings.json" ] || [ "$PREV" != "$HEAD_SHA" ]; then
+            echo "No finished review of $HEAD_SHA: the bypass is applied by the next review."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cp "$TRUSTED/work/previous-findings.json" "$WORK/utr-findings.json"
+          cp "$TRUSTED/work/previous-comment.md" "$WORK/utr-comment.md"
+
+      - name: Decide the icon and the check
+        id: gate
+        if: ${{ !cancelled() && steps.integrity.outcome == 'success' && steps.keep.outputs.skip != 'true' }}
+        env:
+          MODE: ${{ github.event_name == 'issue_comment' && 'bypass' || 'review' }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          python3 "$TRUSTED/skill/templates/ci/utr_gate.py" finalize \
+            --findings "$WORK/utr-findings.json" --comment "$WORK/utr-comment.md" \
+            --bypasses "$TRUSTED/work/bypasses.json" --config "$TRUSTED/config.yml" \
+            --head-sha "${{ steps.pr.outputs.head_sha }}" --out-dir "$TRUSTED/out" \
+            --previous-dir "$TRUSTED/work" --mode "$MODE"
+
+      - name: Post or update the comment
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          ID=$(jq -r '.previous_comment_id // empty' "$TRUSTED/work/state.json")
+          jq -n --rawfile body "$TRUSTED/out/comment.md" '{body: $body}' > "$TRUSTED/out/body.json"
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$ID" --input "$TRUSTED/out/body.json" > /dev/null
+          else
+            gh api -X POST "repos/${{ github.repository }}/issues/$NUMBER/comments" --input "$TRUSTED/out/body.json" > /dev/null
+          fi
+
+      - name: Post the line comments (🔴 and 🟠 of this run)
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.gate.outcome == 'success' }}
+        continue-on-error: true   # a line outside the diff makes GitHub refuse the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          if [ "$(jq '.comments | length' "$TRUSTED/out/review.json")" -gt 0 ]; then
+            gh api -X POST "repos/${{ github.repository }}/pulls/${{ steps.pr.outputs.number }}/reviews" \
+              --input "$TRUSTED/out/review.json" > /dev/null
+          fi
+
+      - name: Set the check (success, neutral, failure)
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TRUSTED="$RUNNER_TEMP/utr-trusted"
+          jq -n --arg name "$CHECK_NAME" --arg sha "${{ steps.pr.outputs.head_sha }}" \
+            --arg conclusion "${{ steps.gate.outputs.conclusion }}" \
+            --rawfile summary "$TRUSTED/out/comment.md" \
+            '{name: $name, head_sha: $sha, status: "completed", conclusion: $conclusion,
+              output: {title: ("Unit test review: " + $conclusion), summary: ($summary | .[0:60000])}}' \
+            > "$TRUSTED/out/check.json"
+          gh api -X POST "repos/${{ github.repository }}/check-runs" --input "$TRUSTED/out/check.json" > /dev/null
+
+      - name: Archive the findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-review-${{ steps.pr.outputs.number }}-${{ github.event_name == 'issue_comment' && 'bypass' || 'review' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .utr/utr-findings.json
+            ${{ runner.temp }}/utr-trusted/work/bypasses.json
+            ${{ runner.temp }}/utr-trusted/out/gate.json
+          if-no-files-found: ignore

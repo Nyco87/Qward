@@ -17,7 +17,9 @@ body:
       description: The skill concerned, or "The pack in general" for a general remark.
       options:
         # BEGIN published skills (written by the workshop sync, do not edit by hand)
+        - risk-analysis
         - testability-locators
+        - unit-test-review
         # END published skills
         - The pack in general
     validations:
