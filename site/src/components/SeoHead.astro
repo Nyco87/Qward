@@ -1,0 +1,52 @@
+---
+// Description, Open Graph, Twitter card, canonical and hreflang tags of a page.
+// Every URL is absolute: Astro.site (origin) + the base path (/Qward on GitHub Pages).
+import { type Lang } from '../i18n';
+import { href } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Route of this page in each language (without base path). */
+  alt: Record<Lang, string>;
+  /** Route of this page itself, when it is not alt[lang] (the root language redirect). */
+  self?: string;
+}
+const { lang, title, description, alt, self } = Astro.props;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+
+if (!Astro.site) throw new Error('astro.config.mjs: `site` must be set for the Open Graph and canonical URLs');
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+
+const LOCALE: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US' };
+// The tagline as written on og-image.png, copied as is (in English).
+const IMAGE_TAGLINE = 'The Quality toolkit your AI agent was missing';
+const imageAlt = lang === 'fr' ? `Logo Qward et tagline : ${IMAGE_TAGLINE}` : `Qward logo and tagline: ${IMAGE_TAGLINE}`;
+const url = abs(self ?? alt[lang]);
+const image = abs('og-image.png');
+---
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang="fr" href={abs(alt.fr)} />
+<link rel="alternate" hreflang="en" href={abs(alt.en)} />
+<link rel="alternate" hreflang="x-default" href={abs(alt.en)} />
+<meta name="theme-color" content="#231930" />
+<link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+<link rel="apple-touch-icon" sizes="180x180" href={abs('apple-touch-icon.png')} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Qward" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content={LOCALE[lang]} />
+<meta property="og:locale:alternate" content={LOCALE[other]} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
