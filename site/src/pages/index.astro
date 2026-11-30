@@ -1,4 +1,7 @@
 ---
+// Language redirect at the site root. It carries the EN preview tags, since it is the link most often shared.
+import SeoHead from '../components/SeoHead.astro';
+import { ROUTES, T } from '../i18n';
 import { href } from '../site.config';
 const fr = href('fr/');
 const en = href('en/');
@@ -9,7 +12,7 @@ const en = href('en/');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Qward</title>
-  <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  <SeoHead lang="en" title="Qward" description={T.en.homeTitle} alt={ROUTES.home} self="" />
   <meta http-equiv="refresh" content={`0; url=${fr}`} />
   <script is:inline define:vars={{ fr, en }}>
     location.replace((navigator.language || '').toLowerCase().startsWith('fr') ? fr : en);

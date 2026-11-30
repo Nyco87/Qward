@@ -15,7 +15,7 @@ const skills = await skillsOf(lang);
 const [before, after] = t.homeTitle.split(t.homeTitleAccent);
 const [sBefore, sAfter] = t.stepsTitle.split(t.stepsAccent);
 ---
-<Base lang={lang} title={`Qward · ${t.homeTitle}`} description={t.homeLead} alt={ROUTES.home}>
+<Base lang={lang} title="Qward" description={t.homeTitle} alt={ROUTES.home}>
   <section class="wrap hero">
     <div class="hero-text">
       <h1>{before}<span class="accent">{t.homeTitleAccent}</span>{after}</h1>
