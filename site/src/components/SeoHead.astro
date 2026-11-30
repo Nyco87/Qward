@@ -24,7 +24,9 @@ const LOCALE: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US' };
 const IMAGE_TAGLINE = 'The Quality toolkit your AI agent was missing';
 const imageAlt = lang === 'fr' ? `Logo Qward et tagline : ${IMAGE_TAGLINE}` : `Qward logo and tagline: ${IMAGE_TAGLINE}`;
 const url = abs(self ?? alt[lang]);
-const image = abs('og-image.png');
+// Bump IMAGE_VERSION when og-image.png changes, or to make platforms that cache the image per URL (LinkedIn) fetch it again.
+const IMAGE_VERSION = 2;
+const image = `${abs('og-image.png')}?v=${IMAGE_VERSION}`;
 ---
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
